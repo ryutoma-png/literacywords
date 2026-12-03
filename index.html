@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>사고도구어 335 초성 퀴즈!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kahoot-purple: #46178f;
+      --kahoot-purple-dark: #25076b;
+      --kahoot-red: #e21b3c;
+      --kahoot-red-shadow: #9e1229;
+      --kahoot-blue: #1368ce;
+      --kahoot-blue-shadow: #0d478f;
+      --kahoot-yellow: #d89e00;
+      --kahoot-yellow-shadow: #966e00;
+      --kahoot-green: #26890c;
+      --kahoot-green-shadow: #195c08;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--kahoot-purple);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.08) 0%, transparent 32%),
+        linear-gradient(135deg, #46178f 0%, #33106b 100%);
+      color: #1e293b;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 카훗 스타일 3D 입체 버튼 */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .card-red {
+      background-color: var(--kahoot-red);
+      box-shadow: 0 6px 0 var(--kahoot-red-shadow);
+    }
+    .card-red:active { box-shadow: 0 2px 0 var(--kahoot-red-shadow); }
+
+    .card-blue {
+      background-color: var(--kahoot-blue);
+      box-shadow: 0 6px 0 var(--kahoot-blue-shadow);
+    }
+    .card-blue:active { box-shadow: 0 2px 0 var(--kahoot-blue-shadow); }
+
+    .card-yellow {
+      background-color: var(--kahoot-yellow);
+      box-shadow: 0 6px 0 var(--kahoot-yellow-shadow);
+    }
+    .card-yellow:active { box-shadow: 0 2px 0 var(--kahoot-yellow-shadow); }
+
+    .card-green {
+      background-color: var(--kahoot-green);
+      box-shadow: 0 6px 0 var(--kahoot-green-shadow);
+    }
+    .card-green:active { box-shadow: 0 2px 0 var(--kahoot-green-shadow); }
+
+    .card-dark {
+      background-color: #1e1b4b;
+      box-shadow: 0 6px 0 #0f0d29;
+    }
+    .card-dark:active { box-shadow: 0 2px 0 #0f0d29; }
+
+    /* 초성 타일 (카훗 블록 컬러 로테이션) */
+    .cho-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 3.1rem;
+      height: 3.5rem;
+      padding: 0 0.65rem;
+      font-size: 1.85rem;
+      font-weight: 900;
+      border-radius: 0.9rem;
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    @media (min-width: 640px) {
+      .cho-tile {
+        min-width: 4.1rem;
+        height: 4.5rem;
+        font-size: 2.4rem;
+      }
+    }
+    .cho-c0 { background: #e21b3c; box-shadow: 0 5px 0 #9e1229; }
+    .cho-c1 { background: #1368ce; box-shadow: 0 5px 0 #0d478f; }
+    .cho-c2 { background: #d89e00; box-shadow: 0 5px 0 #966e00; }
+    .cho-c3 { background: #26890c; box-shadow: 0 5px 0 #195c08; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.65) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* 배경 떠다니는 기하학 도형 장식 */
+    .bg-shape {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.07;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between antialiased selection:bg-yellow-300 selection:text-purple-950">
+  <!-- 카훗 시그니처 기하학 도형 배경 장식 -->
+  <svg class="bg-shape top-16 left-6 w-28 h-28 sm:w-44 sm:h-44 text-white" viewBox="0 0 100 100" fill="currentColor">
+    <polygon points="50,10 90,85 10,85" />
+  </svg>
+  <svg class="bg-shape bottom-16 right-6 w-32 h-32 sm:w-48 sm:h-48 text-white" viewBox="0 0 100 100" fill="currentColor">
+    <rect x="18" y="18" width="64" height="64" rx="10" transform="rotate(15 50 50)" />
+  </svg>
+  <svg class="bg-shape top-1/2 right-12 w-24 h-24 text-white hidden md:block" viewBox="0 0 100 100" fill="currentColor">
+    <circle cx="50" cy="50" r="40" />
+  </svg>
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="relative z-10 bg-[#25076b]/90 backdrop-blur-md border-b border-white/10 text-white sticky top-0">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-purple-950 font-display text-xl sm:text-2xl shadow-md group-hover:scale-105 transition">
+          ㄱ!
+        </span>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl tracking-wide text-white leading-none">
+            사고도구어 초성 퀴즈!
+          </h1>
+          <p class="text-[11px] sm:text-xs text-purple-200 font-medium mt-0.5">문해력+ 335 어휘 챌린지</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- 효과음 토글 버튼 -->
+        <button id="btn-sound" onclick="toggleSound()" title="효과음 켜기/끄기" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white transition flex items-center gap-1">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">효과음 ON</span>
+        </button>
+        <button id="btn-home" onclick="goHome()" class="hidden px-3 py-1.5 rounded-xl bg-white text-purple-950 hover:bg-amber-300 text-xs sm:text-sm font-extrabold transition shadow-sm">
+          처음으로
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8 flex flex-col justify-center">
+
+    <!-- 1. 시작 화면 (카훗 컬러 4단계 선택) -->
+    <section id="screen-start" class="space-y-5 sm:space-y-6">
+      <!-- 타이틀 히어로 카드 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-b-8 border-slate-200 text-center">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs sm:text-sm font-extrabold mb-3">
+          <span>⚡</span>
+          <span>총 335개 사고도구어 · 난이도별 랜덤 10문항</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl text-slate-900 tracking-tight mb-2">
+          도전할 단계를 선택하세요!
+        </h2>
+        <p class="text-xs sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          화면에 나오는 <strong class="text-purple-700">초성</strong>과 <strong class="text-slate-800">뜻·용례·유의어·반의어</strong>를 보고 알맞은 단어를 빠르게 입력해 보세요!
+        </p>
+
+        <!-- 카훗 스타일 4색 난이도 카드 그리드 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-6 text-left text-white">
+          <!-- 1단계: 빨강 (▲ 삼각형) -->
+          <button onclick="startQuiz(1)" class="btn-3d card-red rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:brightness-105">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12,3 22,20 2,20" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md">1단계 · 기초</span>
+                <span class="text-xs font-bold text-white/90">95어휘</span>
+              </div>
+              <div class="text-lg sm:text-xl font-black mt-1 truncate">교과 기초 사고도구어</div>
+              <p class="text-xs text-white/85 truncate mt-0.5">가설, 개념, 관점, 논리, 대안 등</p>
+            </div>
+          </button>
+
+          <!-- 2단계: 파랑 (◆ 마름모) -->
+          <button onclick="startQuiz(2)" class="btn-3d card-blue rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:brightness-105">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12,2 22,12 12,22 2,12" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md">2단계 · 보통</span>
+                <span class="text-xs font-bold text-white/90">113어휘</span>
+              </div>
+              <div class="text-lg sm:text-xl font-black mt-1 truncate">비문학 핵심 사고도구어</div>
+              <p class="text-xs text-white/85 truncate mt-0.5">가변, 간주, 검증, 논거, 추론 등</p>
+            </div>
+          </button>
+
+          <!-- 3단계: 노랑 (● 원) -->
+          <button onclick="startQuiz(3)" class="btn-3d card-yellow rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:brightness-105">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md">3단계 · 심화</span>
+                <span class="text-xs font-bold text-white/90">102어휘</span>
+              </div>
+              <div class="text-lg sm:text-xl font-black mt-1 truncate">추상 개념 심화 어휘</div>
+              <p class="text-xs text-white/85 truncate mt-0.5">간극, 개관, 결부, 고찰, 규명 등</p>
+            </div>
+          </button>
+
+          <!-- 4단계: 초록 (■ 사각형) -->
+          <button onclick="startQuiz(4)" class="btn-3d card-green rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:brightness-105">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md">4단계 · 고난도</span>
+                <span class="text-xs font-bold text-white/90">25어휘</span>
+              </div>
+              <div class="text-lg sm:text-xl font-black mt-1 truncate">고난도 인문·철학 어휘</div>
+              <p class="text-xs text-white/85 truncate mt-0.5">개괄, 견지, 공시적, 괴리, 귀납 등</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- 전체 랜덤 혼합 버튼 -->
+        <div class="mt-4">
+          <button onclick="startQuiz(0)" class="btn-3d card-dark w-full rounded-2xl p-4 sm:px-6 sm:py-4 text-white flex items-center justify-between hover:brightness-110">
+            <div class="flex items-center gap-3 text-left">
+              <span class="text-2xl">🎲</span>
+              <div>
+                <div class="text-xs font-bold text-amber-300">1~4단계 통합 출제</div>
+                <div class="text-base sm:text-lg font-black">전체 랜덤 챌린지 (335어휘 중 10문제)</div>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-purple-950 text-xs sm:text-sm font-black shrink-0">
+              START!
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 하단 학습 옵션 카드 -->
+      <div class="bg-white/95 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-sm font-black text-slate-900">용례 속 정답 가리기 모드</span>
+          <p class="text-xs text-slate-500">켜면 용례 문장 안의 정답 단어가 <strong class="text-purple-700">○○</strong> 빈칸으로 표시됩니다.</p>
+        </div>
+        <label class="inline-flex items-center cursor-pointer select-none self-start sm:self-center shrink-0">
+          <input type="checkbox" id="opt-mask-example" class="sr-only peer">
+          <div class="relative w-12 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#26890c]"></div>
+          <span class="ms-2.5 text-xs sm:text-sm font-extrabold text-slate-700" id="opt-mask-label">끄기 (그대로 표시)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 진행 화면 -->
+    <section id="screen-quiz" class="hidden space-y-4 sm:space-y-5">
+      <!-- 상단 HUD (문제 번호 / 진행 바 / 연속 정답 콤보 / 점수) -->
+      <div class="bg-[#25076b]/90 text-white rounded-2xl p-3.5 sm:p-4 border border-white/15 shadow-lg space-y-2.5">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+          <div class="flex items-center gap-2">
+            <span id="badge-level" class="px-2.5 py-1 rounded-lg bg-amber-400 text-purple-950 font-black">1단계</span>
+            <span class="bg-white/15 px-2.5 py-1 rounded-lg">
+              <span id="q-current" class="text-amber-300">1</span> / <span id="q-total">10</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="streak-badge" class="hidden px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black animate-bounce">
+              🔥 <span id="streak-count">2</span>연속!
+            </span>
+            <span class="bg-white text-purple-950 px-3 py-1 rounded-lg font-black">
+              <span id="q-score">0</span>점
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full h-3 bg-black/35 rounded-full overflow-hidden p-0.5">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- 문제 메인 카드 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-b-8 border-slate-200 space-y-5 sm:space-y-6">
+        <!-- 초성 타일 영역 -->
+        <div class="text-center space-y-3">
+          <div class="inline-flex items-center gap-2">
+            <span id="q-pos" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs sm:text-sm font-extrabold">명사</span>
+            <span id="q-length" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs sm:text-sm font-bold">2글자</span>
+          </div>
+
+          <div id="q-choseong" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-2">
+            <!-- 초성 타일 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 4가지 단서 카드 (카훗 컬러 포인트 적용) -->
+        <div class="space-y-3">
+          <!-- 뜻풀이 (파랑 포인트) -->
+          <div class="rounded-2xl p-3.5 sm:p-4 bg-blue-50/80 border-l-8 border-[#1368ce]">
+            <div class="flex items-center gap-1.5 text-xs font-black text-[#1368ce] mb-1">
+              <span>◆</span>
+              <span>뜻풀이</span>
+            </div>
+            <p id="q-meaning" class="text-sm sm:text-base text-slate-900 font-bold leading-relaxed"></p>
+          </div>
+
+          <!-- 용례 (노랑 포인트) -->
+          <div class="rounded-2xl p-3.5 sm:p-4 bg-amber-50/80 border-l-8 border-[#d89e00]">
+            <div class="flex items-center gap-1.5 text-xs font-black text-[#b58500] mb-1">
+              <span>●</span>
+              <span>용례</span>
+            </div>
+            <p id="q-example" class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed"></p>
+          </div>
+
+          <!-- 유의어 & 반의어 (초록 / 빨강 2단 그리드) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl p-3.5 bg-emerald-50/80 border-l-8 border-[#26890c]">
+              <div class="flex items-center gap-1.5 text-xs font-black text-[#26890c] mb-1">
+                <span>■</span>
+                <span>유의어 (동의어)</span>
+              </div>
+              <p id="q-synonym" class="text-sm sm:text-base font-extrabold text-slate-900">-</p>
+            </div>
+
+            <div class="rounded-2xl p-3.5 bg-rose-50/80 border-l-8 border-[#e21b3c]">
+              <div class="flex items-center gap-1.5 text-xs font-black text-[#e21b3c] mb-1">
+                <span>▲</span>
+                <span>반의어</span>
+              </div>
+              <p id="q-antonym" class="text-sm sm:text-base font-extrabold text-slate-900">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 정답 입력 영역 -->
+        <form id="answer-form" onsubmit="handleAnswerSubmit(event)" class="pt-1 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="answer-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="정답 단어를 입력하세요!"
+              class="flex-1 px-4 py-3.5 sm:py-4 text-center sm:text-left text-lg sm:text-xl font-black rounded-2xl border-4 border-slate-300 focus:border-[#46178f] focus:outline-none transition bg-slate-50 focus:bg-white"
+            />
+            <button
+              type="submit"
+              id="btn-submit"
+              class="btn-3d card-green px-7 py-3.5 sm:py-4 rounded-2xl text-white font-black text-base sm:text-lg shrink-0"
+            >
+              제출하기!
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>💡 PC에서는 <strong class="text-slate-700">Enter</strong> 키로 바로 제출·다음 문제 이동</span>
+            <button type="button" id="btn-pass" onclick="passQuestion()" class="text-slate-500 hover:text-[#e21b3c] underline font-bold">
+              패스하기
+            </button>
+          </div>
+        </form>
+
+        <!-- 채점 결과 배너 (카훗 스타일 풀컬러 피드백) -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 text-white shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span id="feedback-icon" class="text-3xl sm:text-4xl shrink-0">🎉</span>
+              <div>
+                <div id="feedback-title" class="text-lg sm:text-xl font-black"></div>
+                <div id="feedback-desc" class="text-xs sm:text-sm text-white/90 font-medium mt-0.5"></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btn-next"
+              onclick="nextQuestion()"
+              class="btn-3d px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-amber-300 text-sm sm:text-base font-black transition shrink-0 shadow"
+            >
+              다음 문제 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 시상대 화면 -->
+    <section id="screen-result" class="hidden space-y-5 sm:space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-b-8 border-slate-200 text-center space-y-4">
+        <div id="result-trophy" class="text-5xl sm:text-6xl">🏆</div>
+        <div id="result-badge" class="inline-block px-4 py-1 rounded-full bg-purple-100 text-purple-900 text-xs sm:text-sm font-black">
+          퀴즈 완료!
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl text-slate-900">
+          최종 점수 <span id="result-score" class="text-[#46178f]">100</span>점!
+        </h2>
+        <p id="result-comment" class="text-sm sm:text-base text-slate-600 font-medium max-w-md mx-auto"></p>
+
+        <!-- 결과 액션 버튼 -->
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-3 pt-3">
+          <button onclick="retrySameLevel()" class="btn-3d card-blue px-6 py-3.5 rounded-2xl text-white text-sm sm:text-base font-black">
+            🔄 같은 난이도 새 10문제
+          </button>
+          <button id="btn-retry-wrong" onclick="retryWrongOnly()" class="hidden btn-3d card-red px-6 py-3.5 rounded-2xl text-white text-sm sm:text-base font-black">
+            🔥 틀린 문제만 재도전
+          </button>
+          <button onclick="goHome()" class="btn-3d card-yellow px-6 py-3.5 rounded-2xl text-white text-sm sm:text-base font-black">
+            🏠 다른 난이도 선택
+          </button>
+        </div>
+      </div>
+
+      <!-- 문항별 상세 리뷰 카드 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border-b-8 border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl sm:text-2xl text-slate-900">📋 문항별 오답 노트</h3>
+          <span class="text-xs font-bold text-slate-400">총 10문항</span>
+        </div>
+        <div id="result-list" class="divide-y divide-slate-100">
+          <!-- 문항별 리뷰 리스트 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 text-center text-xs text-purple-200/80 py-4 font-medium">
+    사고도구어 335 초성 퀴즈 · PC & 모바일 반응형 학습 웹앱
+  </footer>
+
+  <script>
+    // 335개 사고도구어 데이터 내장
+    const VOCAB_DATA = [{"id":1,"w":"가설","m":"『사회 일반』 사회 조사나 연구에서, 주어진 연구 문제에 대한 예측적 해답. 두 개의 변인이나 그 이상의 변인들 사이의 관계에 대한 추정적 또는 가정적 서술문(敍述文)의 형식으로 이루어진다.","e":"지동설처럼 발표 당시에는 증명되지 못했던 가설이 과학의 발전으로 증명되기도 한다.","p":"명사","s":"가정","a":"-","l":1},{"id":2,"w":"감지하다","m":"느끼어 알다.","e":"집으로 들어오는 동생의 표정을 보면 그날의 기분을 감지할 수 있다.","p":"동사","s":"감각, 인식, 지각","a":"-","l":1},{"id":3,"w":"개념","m":"어떤 사물이나 현상에 대한 일반적인 지식.","e":"아기들은 위험에 대한 개념이 없어 무심코 난로에 손을 데곤 한다.","p":"명사","s":"관념, 인식","a":"-","l":1},{"id":4,"w":"관점","m":"사물이나 현상을 관찰할 때, 그 사람이 보고 생각하는 태도나 방향 또는 처지.","e":"그 탐정은 사건을 보는 관점이 다른 사람과 달랐다.","p":"명사","s":"시각, 견지","a":"-","l":1},{"id":5,"w":"구도","m":"『미술』 그림에서 모양, 색깔, 위치 따위의 짜임새.","e":"사진의 구도를 잘 잡으려면 풍경과 인물의 비율을 잘 맞추어야 해.","p":"명사","s":"구성","a":"-","l":1},{"id":6,"w":"구상","m":"앞으로 이루려는 일에 대하여 그 일의 내용이나 규모, 실현 방법 따위를 어떻게 정할 것인지 이리저리 생각함. 또는 그 생각.","e":"야구 감독은 다음 새 시즌을 구상하여 발표하겠다고 밝혔다.","p":"명사","s":"계획, 상상","a":"-","l":1},{"id":7,"w":"기반","m":"기초가 되는 바탕. 또는 사물의 토대.","e":"최근에는 웹툰을 기반으로 한 드라마와 영화의 제작이 활발히 이뤄지고 있다.","p":"명사","s":"근거, 기초","a":"-","l":1},{"id":8,"w":"논리","m":"말이나 글에서 사고나 추리 따위를 이치에 맞게 이끌어 가는 과정이나 원리.","e":"그의 논리는 설득력이 충분했다.","p":"명사","s":"원리, 사고","a":"-","l":1},{"id":9,"w":"논쟁","m":"서로 다른 의견을 가진 사람들이 각각 자기의 주장을 말이나 글로 논하여 다툼.","e":"논쟁을 벌일 때도 상대를 존중하는 표현을 사용해야 한다.","p":"명사","s":"논의","a":"-","l":1},{"id":10,"w":"대안","m":"어떤 일에 대처할 방안.","e":"이번 시험에 합격하지 못하면 대안을 찾아야 한다.","p":"명사","s":"방안, 대책, 계획","a":"-","l":1},{"id":11,"w":"독립적","m":"남에게 의존하거나 예속되지 아니한 것.","e":"그는 남에게 기대지 않는 독립적 성격을 가졌다.","p":"명사","s":"독자적, 자립적, 자주적","a":"의존적, 종속적","l":1},{"id":12,"w":"매체","m":"어떤 작용을 한쪽에서 다른 쪽으로 전달하는 물체. 또는 그런 수단.","e":"유튜브라는 새로운 매체의 출현으로 TV와 신문의 인기가 줄어들었다.","p":"명사","s":"매개체, 미디어","a":"-","l":1},{"id":13,"w":"묘사","m":"어떤 대상이나 사물, 현상 따위를 언어로 서술하거나 그림을 그려서 표현함.","e":"미술 시간에 친구는 사과를 정밀하게 묘사했다.","p":"명사","s":"기술, 서술","a":"-","l":1},{"id":14,"w":"물질적","m":"물질과 관련된 것.","e":"보육원을 운영하기 위해 자원봉사자의 손길뿐만 아니라 분유나 옷과 같은 물질적인 지원도 필요합니다.","p":"명사","s":"-","a":"정신적","l":1},{"id":15,"w":"반론","m":"남의 논설이나 비난, 논평 따위에 대하여 반박함. 또는 그런 논설.","e":"내 주장에 반론을 편 친구의 의견이 타당해서 설득을 당했다.","p":"명사","s":"반문, 이견, 이의","a":"-","l":1},{"id":16,"w":"반박","m":"어떤 의견, 주장, 논설 따위에 반대하여 말함.","e":"그의 주장은 논리가 명확해서 반박할 수 없었다.","p":"명사","s":"논박, 반론, 반문","a":"-","l":1},{"id":17,"w":"반발","m":"어떤 상태나 행동 따위에 대하여 거스르고 반항함.","e":"지역 주민의 의견 수렴 없이 폐기장을 짓겠다는 시장의 발표에 주민들의 반발이 크다.","p":"명사","s":"반대, 반항","a":"-","l":1},{"id":18,"w":"반영","m":"다른 것에 영향을 받아 어떤 현상이 나타남. 또는 어떤 현상을 나타냄.","e":"학생들의 의견을 반영하여 내일은 축구를 하기로 했다.","p":"명사","s":"반사, 영향","a":"-","l":1},{"id":19,"w":"발단","m":"어떤 일이 처음으로 벌어짐. 또는 그 일이 처음으로 시작됨.","e":"서로 자기주장이 옳다고 언성을 높인 것이 싸움의 발단이 되었다.","p":"명사","s":"계기, 기회, 시작","a":"-","l":1},{"id":20,"w":"방안","m":"일을 처리하거나 해결하여 나갈 방법이나 계획.","e":"그는 하루 종일 이 문제를 해결할 방안을 생각했다.","p":"명사","s":"계획, 대책, 방도","a":"-","l":1},{"id":21,"w":"방어적","m":"상대편의 공격으로부터 스스로를 지키는 것.","e":"그는 친구의 비난에 방어적인 태도로 변명만 늘어놓았다.","p":"명사","s":"수비적","a":"공격적","l":1},{"id":22,"w":"변동","m":"바뀌어 달라짐.","e":"명절을 전후로 과일 값이 계속 오르내리며 가격 변동이 심해졌다.","p":"명사","s":"가변, 변경, 변화","a":"-","l":1},{"id":23,"w":"변수","m":"어떤 상황의 가변적 요인.","e":"폭설이라는 변수가 생겨 여행 일정을 바꿨다.","p":"명사","s":"변인, 미지수, 불확실성","a":"-","l":1},{"id":24,"w":"보급","m":"널리 펴서 많은 사람들에게 골고루 미치게 하여 누리게 함.","e":"휴대전화의 보급은 사회를 변화시켰다.","p":"명사","s":"유포, 전파","a":"-","l":1},{"id":25,"w":"복합","m":"두 가지 이상이 하나로 합침. 또는 두 가지 이상을 하나로 합침.","e":"아이스크림은 유지방, 설탕, 향료 등으로 구성된 복합 물질이다.","p":"명사","s":"종합, 합성, 혼성","a":"-","l":1},{"id":26,"w":"복합적","m":"두 가지 이상이 합쳐 있는 것.","e":"경제 위기는 복합적 원인에 의해 일어난다.","p":"명사","s":"다각적, 다면적, 종합적","a":"-","l":1},{"id":27,"w":"부정적","m":"그렇지 아니하다고 단정하거나 옳지 아니하다고 반대하는 것.","e":"토론할 때 상대방의 의견을 무조건 부정적으로 바라봐서는 안 돼.","p":"명사","s":"비관적, 소극적, 염세적","a":"긍정적","l":1},{"id":28,"w":"분류","m":"종류에 따라서 가름.","e":"가지고 있는 책을 작가의 국적에 따라 분류했다.","p":"명사","s":"구별, 구분","a":"-","l":1},{"id":29,"w":"분별하다","m":"서로 다른 일이나 사물을 구별하여 가르다.","e":"두 형제는 분별하기 어려울 만큼 닮았다.","p":"동사","s":"구별, 이해","a":"-","l":1},{"id":30,"w":"분산","m":"갈라져 흩어짐. 또는 그렇게 되게 함.","e":"인구 분산 효과를 기대하고 많은 대학들을 지방으로 이전하였다.","p":"명사","s":"분포, 확산","a":"결집, 집중","l":1},{"id":31,"w":"분석","m":"얽혀 있거나 복잡한 것을 풀어서 개별적인 요소나 성질로 나눔.","e":"화재 사건에 대한 원인 분석이 이루어지고 있으나, 아직 밝혀지지 않고 있다.","p":"명사","s":"검토","a":"종합","l":1},{"id":32,"w":"분해","m":"여러 부분이 결합되어 이루어진 것을 그 낱낱으로 나눔.","e":"나는 컴퓨터 분해를 통해 컴퓨터의 내부 구조를 이해할 수 있었다.","p":"명사","s":"분리, 해체","a":"합성","l":1},{"id":33,"w":"비판","m":"현상이나 사물의 옳고 그름을 판단하여 밝히거나 잘못된 점을 지적함.","e":"그는 잘못 뱉은 말 한마디로 많은 비판을 받았다.","p":"명사","s":"논평, 비평","a":"-","l":1},{"id":34,"w":"사고","m":"생각하고 궁리함.","e":"글쓰기는 사고 능력을 신장시킨다.","p":"명사","s":"궁리, 논리","a":"-","l":1},{"id":35,"w":"상대","m":"서로 대비함.","e":"상대 선수의 공격이 위협적이다.","p":"명사","s":"-","a":"절대","l":1},{"id":36,"w":"상징적","m":"추상적인 개념이나 사물을 구체적인 사물로 나타내는 것.","e":"소설에 나타난 상징적 소재를 찾아보세요.","p":"명사","s":"-","a":"실질적, 실체적","l":1},{"id":37,"w":"생산적","m":"그것이 바탕이 되어 새로운 것이 생겨나는 것.","e":"서로에게 도움이 되는 생산적인 대화를 나누자.","p":"명사","s":"건설적, 긍정적, 능률적","a":"비생산적, 소모적","l":1},{"id":38,"w":"서술","m":"사건이나 생각 따위를 차례대로 말하거나 적음.","e":"칼럼의 중심 내용을 요약한 후, 자신의 생각을 서술하여 과제를 완성하였다.","p":"명사","s":"기술, 설명","a":"-","l":1},{"id":39,"w":"선택적","m":"여럿 가운데서 골라 뽑는.","e":"두남이는 자신에게 좋은 말만 하는 친구만 선택적으로 사귄다.","p":"관형사","s":"-","a":"의무적, 필수적","l":1},{"id":40,"w":"예외적","m":"일반적 규칙이나 정례에서 벗어나는 것.","e":"여름이 이렇게 서늘한 것은 극히 예외적인 일이다.","p":"명사","s":"파격적, 파행적","a":"규칙적, 원칙적, 정상적","l":1},{"id":41,"w":"예측","m":"미리 헤아려 짐작함.","e":"실험을 하기 전에 먼저 결과를 예측해 보면 도움이 된다.","p":"명사","s":"관측, 예견, 예상","a":"-","l":1},{"id":42,"w":"오류","m":"『철학』 사유의 혼란, 감정적인 동기 때문에 논리적 규칙을 소홀히 함으로써 저지르게 되는 바르지 못한 추리.","e":"선입견에 사로잡히면 오류에 빠질 가능성이 높다.","p":"명사","s":"과실, 과오, 실수","a":"-","l":1},{"id":43,"w":"오차","m":"실수 또는 잘못.","e":"사람의 생명을 다루는 일은 한 치의 오차도 없어야 한다.","p":"명사","s":"오류, 실수","a":"-","l":1},{"id":44,"w":"오프라인","m":"『정보·통신』 단말기의 입출력 장치 따위가 연결되어 있지 아니하여 중앙 처리 장치의 직접적인 제어를 받지 아니하는 상태.","e":"휴대폰의 데이터 송수신 기능을 끄면 오프라인 상태가 되어 인터넷에 접속할 수 없다.","p":"명사","s":"-","a":"온라인","l":1},{"id":45,"w":"요인","m":"사물이나 사건이 성립되는 까닭. 또는 조건이 되는 요소.","e":"긍정적인 요인으로 작용한다.","p":"명사","s":"근거, 까닭, 동기","a":"-","l":1},{"id":46,"w":"유래","m":"사물이나 일이 생겨남. 또는 그 사물이나 일이 생겨난 바.","e":"씨름의 유래를 살펴보면 고대 한반도까지 거슬러 올라간다.","p":"명사","s":"기원, 내력","a":"-","l":1},{"id":47,"w":"유전적","m":"『생명』 유전성을 가지는 것.","e":"멸종 위기종인 애기뿔소똥구리의 유전적인 건강 상태가 양호한 것으로 알려졌다.","p":"명사","s":"선천적","a":"환경적","l":1},{"id":48,"w":"융합","m":"다른 종류의 것이 녹아서 서로 구별이 없게 하나로 합하여지거나 그렇게 만듦. 또는 그런 일.","e":"그는 세계 여러 나라를 여행하며 나라 간의 문화를 융합하기 위해 노력했다.","p":"명사","s":"화합, 합체","a":"-","l":1},{"id":49,"w":"의사","m":"무엇을 하고자 하는 생각.","e":"토의나 토론을 할 때 상대방의 의사를 존중해야 한다.","p":"명사","s":"견해","a":"-","l":1},{"id":50,"w":"의식","m":"깨어 있는 상태에서 자기 자신이나 사물에 대하여 인식하는 작용.","e":"교통사고로 중환자실에 입원해 있던 그녀는 3일 만에 기적적으로 의식을 되찾았다.","p":"명사","s":"감각, 개념","a":"-","l":1},{"id":51,"w":"이상적","m":"생각할 수 있는 범위 안에서 가장 완전하다고 여겨지는 것.","e":"어려서부터 꿈꿔온 이상적인 집을 직접 짓기 위해 건축학을 전공했다.","p":"명사","s":"-","a":"현실적","l":1},{"id":52,"w":"이성","m":"개념적으로 사유하는 능력을 감각적 능력에 상대하여 이르는 말. 인간을 다른 동물과 구별시켜 주는 인간의 본질적 특성이다.","e":"아무리 화가 나더라도 이성을 잃으면 안 된다.","p":"명사","s":"-","a":"감성","l":1},{"id":53,"w":"이성적","m":"이성에 따르거나 이성에 근거한 것.","e":"여러 가설과 근거를 충분히 살펴본 후 이성적 판단을 내렸다.","p":"명사","s":"합리적","a":"감상적, 비이성적","l":1},{"id":54,"w":"이치","m":"사물의 정당한 조리(條理). 또는 도리에 맞는 취지.","e":"도움을 받은 사람에게 고마움을 표현하는 것은 당연한 이치야.","p":"명사","s":"논리","a":"-","l":1},{"id":55,"w":"인식","m":"사물을 분별하고 판단하여 앎.","e":"돈이 많은 사람은 성공한 사람이라는 잘못된 인식이 팽배하다.","p":"명사","s":"감각, 분별, 개념","a":"-","l":1},{"id":56,"w":"인하다","m":"(주로 ‘-고 인하여’ 구성으로 쓰여) 당연한 결과로 어떤 일에 이어지거나 뒤를 따르다.","e":"교통사고로 인한 사망자는 해마다 줄어들고 있다.","p":"동사","s":"기인되다, 말미암다","a":"-","l":1},{"id":57,"w":"자발","m":"남이 시키거나 요청하지 아니하였는데도 자기 스스로 나아가 행함.","e":"학습에서의 자발성은 더 좋은 결과를 가져온다.","p":"명사","s":"능동, 자율, 자주","a":"-","l":1},{"id":58,"w":"자주","m":"남의 보호나 간섭을 받지 아니하고 자기 일을 스스로 처리함.","e":"우리는 다른 나라가 간섭하지 않고, 우리 스스로의 힘으로 통일할 수 있는 자주적 힘을 길러야 합니다.","p":"명사","s":"독립, 자기주장, 자결","a":"-","l":1},{"id":59,"w":"자체","m":"(다른 명사나 ‘그’ 뒤에 쓰여) 다른 것을 제외한 사물 본래의 몸체. 또는 바로 그 본래의 바탕.","e":"그 문제는 학급 회의를 통해 교사의 개입 없이 학생들끼리 자체적 해결이 가능하다.","p":"명사","s":"본체","a":"-","l":1},{"id":60,"w":"작용","m":"어떠한 현상을 일으키거나 영향을 미침.","e":"권력자의 영향력이 작용하여 부당한 결정이 내려졌다.","p":"명사","s":"기능, 기제","a":"부작용","l":1},{"id":61,"w":"저항","m":"어떤 힘이나 조건에 굽히지 아니하고 거역하거나 버팀.","e":"자동차의 유선형 디자인은 공기 저항성을 줄이기 위해 도입되었다.","p":"명사","s":"거역, 대항, 반항","a":"-","l":1},{"id":62,"w":"전환","m":"다른 방향이나 상태로 바뀌거나 바꿈.","e":"그는 이번 연설에서 어두운 분위기를 바꾸기 위해 새로운 전환을 시도했다.","p":"명사","s":"교체, 변경, 변화","a":"-","l":1},{"id":63,"w":"절차","m":"일을 치르는 데 거쳐야 하는 순서나 방법.","e":"유기 동물 입양 절차가 궁금해 검색해보았다.","p":"명사","s":"경로, 계통","a":"-","l":1},{"id":64,"w":"정렬","m":"가지런하게 줄지어 늘어섬. 또는 그렇게 늘어서게 함.","e":"운동장에 학생들을 정렬로 세우고 준비 운동을 시작했다.","p":"명사","s":"배열","a":"-","l":1},{"id":65,"w":"정비례","m":"『수학』 두 양이 서로 같은 비율로 늘거나 주는 일.","e":"투자 금액과 이익이 정비례 관계에 있지는 않다.","p":"명사","s":"-","a":"반비례","l":1},{"id":66,"w":"제안","m":"안이나 의견으로 내놓음. 또는 그 안이나 의견.","e":"감독이 배우에게 영화 출연을 제안했다.","p":"명사","s":"건의, 발의, 안","a":"-","l":1},{"id":67,"w":"제외","m":"따로 떼어 내어 한데 헤아리지 않음.","e":"다리를 다친 선영이는 축구 경기에서 제외되었다.","p":"명사","s":"면제, 배제","a":"포함","l":1},{"id":68,"w":"조정","m":"어떤 기준이나 실정에 맞게 정돈함.","e":"행정 구역을 조정할 필요가 있다.","p":"명사","s":"가감, 정돈","a":"-","l":1},{"id":69,"w":"중점","m":"가장 중요하게 여겨야 할 점.","e":"담임 선생님께서는 인성 교육에 중점을 두고 우리를 지도하셨다.","p":"명사","s":"요점, 초점, 포인트","a":"-","l":1},{"id":70,"w":"진화","m":"일이나 사물 따위가 점점 발달하여 감.","e":"AI의 진화로 대화 내용을 기억해 인간처럼 답변하는 AI가 출시될 예정이다.","p":"명사","s":"발달, 발전, 진보","a":"퇴보","l":1},{"id":71,"w":"집합","m":"사람들이 한곳으로 모임.","e":"자유 시간을 가진 후 3시까지 집합 장소로 모이세요.","p":"명사","s":"결집, 군집, 모임","a":"-","l":1},{"id":72,"w":"첨부","m":"안건이나 문서 따위를 덧붙임.","e":"보고서에 사진을 첨부했다.","p":"명사","s":"별첨","a":"-","l":1},{"id":73,"w":"초점","m":"사람들의 관심이나 주의가 집중되는 사물의 중심 부분.","e":"학부모들은 교육 정책에 초점을 둔다.","p":"명사","s":"논점, 역점, 주안점","a":"-","l":1},{"id":74,"w":"표절","m":"시나 글, 노래 따위를 지을 때에 남의 작품의 일부를 몰래 따다 씀.","e":"다른 사람의 자료를 출처 표시 없이 그대로 베끼는 것은 표절이니 하지 말아야 한다.","p":"명사","s":"-","a":"창작","l":1},{"id":75,"w":"필수적","m":"꼭 있어야 하거나 하여야 하는 것.","e":"김밥을 만들 때 김은 필수적 재료이다.","p":"명사","s":"의무적, 무조건적","a":"선택적, 임의적","l":1},{"id":76,"w":"하위","m":"낮은 지위나 등급이나 위치.","e":"대중음악이 클래식의 하위 문화로 취급된 적이 있었다.","p":"명사","s":"-","a":"고위, 상위","l":1},{"id":77,"w":"학문적","m":"학문과 관련되어 있거나 학문으로서의 방법이나 체계가 서 있는 것.","e":"민간요법 중에는 학문적으로 검증되지 않은 것들이 많아 주의해야 한다.","p":"명사","s":"과학적, 전문적, 학술적","a":"-","l":1},{"id":78,"w":"한계","m":"사물이나 능력, 책임 따위가 실제 작용할 수 있는 범위. 또는 그런 범위를 나타내는 선.","e":"인내심의 한계를 느낀 선생님이 학생들을 엄하게 훈계했다.","p":"명사","s":"경계, 극한, 범위","a":"-","l":1},{"id":79,"w":"한도","m":"일정한 정도. 또는 한정된 정도.","e":"정해진 한도 내에서 소비하는 습관을 가져야 한다.","p":"명사","s":"제한","a":"-","l":1},{"id":80,"w":"합성","m":"둘 이상의 것을 합쳐서 하나를 이룸.","e":"2022년 노벨 화학상은 레고를 조립하듯 분자를 합성하는 화학 합성법 개발자들에게 수여되었다.","p":"명사","s":"배합, 복합, 조합","a":"분해","l":1},{"id":81,"w":"합의","m":"서로 의견이 일치함. 또는 그 의견.","e":"문제 해결을 위해서는 상대와의 합의가 중요하다.","p":"명사","s":"동의, 일치, 찬성","a":"-","l":1},{"id":82,"w":"해석","m":"사물이나 행위 따위의 내용을 판단하고 이해하는 일. 또는 그 내용.","e":"과학 실험 결과를 해석한 후 보고서를 작성하였다.","p":"명사","s":"번역, 설명","a":"-","l":1},{"id":83,"w":"해소","m":"어려운 일이나 문제가 되는 상태를 해결하여 없애 버림.","e":"변비를 해소하려면 고기보다는 채소를 먹어야 한다.","p":"명사","s":"극복, 발산, 타개","a":"-","l":1},{"id":84,"w":"핵심","m":"사물의 가장 중심이 되는 부분.","e":"엔진은 자동차의 핵심 부품 중 하나이다.","p":"명사","s":"뼈대","a":"-","l":1},{"id":85,"w":"핵심적","m":"사물의 가장 중심이 되는 것.","e":"천안 아우내에서 유관순은 만세시위운동을 주도한 핵심적인 인물로 경찰에게 잡히게 됩니다.","p":"명사","s":"근본적, 기본적, 본질적","a":"-","l":1},{"id":86,"w":"행위","m":"『철학』 분명한 목적이나 동기를 가지고 생각과 선택, 결심을 거쳐 의식적으로 행하는 인간의 의지적인 언행. 윤리적인 판단의 대상이 된다.","e":"현대 철학에서는 사고와 인간 행위의 관계에 대해 다룬다.","p":"명사","s":"동작","a":"-","l":1},{"id":87,"w":"혁신","m":"묵은 풍속, 관습, 조직, 방법 따위를 완전히 바꾸어서 새롭게 함.","e":"드론은 농업, 배달, 촬영 등 다양한 분야에서 혁신적인 발전을 가져왔다.","p":"명사","s":"개혁, 급진, 쇄신","a":"-","l":1},{"id":88,"w":"현상","m":"인간이 지각할 수 있는, 사물의 모양과 상태.","e":"피부 노화 현상.","p":"명사","s":"상태, 상황, 양상","a":"-","l":1},{"id":89,"w":"형식적","m":"사물이 외부로 나타나 보이는 모양을 위주로 하는 것.","e":"선생님께서는 우리에게 형식적인 조언이 아니라 진심이 느껴지는 말씀을 해주셨다.","p":"명사","s":"가시적, 공식적, 도식적","a":"-","l":1},{"id":90,"w":"확보","m":"확실히 보증하거나 가지고 있음.","e":"콘서트에서 좋은 자리를 확보하기 위해 새벽부터 줄을 섰다.","p":"명사","s":"담보, 보유, 보장","a":"-","l":1},{"id":91,"w":"확산","m":"흩어져 널리 퍼짐.","e":"전염병 확산을 막기 위해 국경을 통제하였다.","p":"명사","s":"만연, 보급, 분산","a":"-","l":1},{"id":92,"w":"확정","m":"일을 확실하게 정함.","e":"학급 회의를 통해 우리 반 캐릭터를 확정지었다.","p":"명사","s":"결정, 설정","a":"-","l":1},{"id":93,"w":"활성화","m":"사회나 조직 등의 기능이 활발함. 또는 그러한 기능을 활발하게 함.","e":"자전거 이용의 활성화는 환경 보호를 위해 중요하다.","p":"명사","s":"촉진","a":"-","l":1},{"id":94,"w":"회피","m":"몸을 숨기고 만나지 아니함.","e":"전화를 계속하는 데도 받지 않고, 연락이 없는 걸 보면 내 연락을 회피하는 것이 분명하다.","p":"명사","s":"기피, 도피, 모면","a":"-","l":1},{"id":95,"w":"획득","m":"얻어 내거나 얻어 가짐.","e":"이번 평가에서 A등급을 획득했다.","p":"명사","s":"입수, 취득","a":"상실","l":1},{"id":96,"w":"가변","m":"사물의 모양이나 성질이 바뀌거나 달라질 수 있음. 또는 사물의 모양이나 성질을 바꾸거나 달라지게 할 수 있음.","e":"물은 온도에 따라 고체, 액체, 기체로 가변하는 성질을 가진다.","p":"명사","s":"-","a":"불변, 고정","l":2},{"id":97,"w":"간주","m":"상태, 모양, 성질 따위가 그와 같다고 봄. 또는 그렇다고 여김.","e":"시험 중에 휴대폰을 보는 건 부정행위로 간주되니 휴대폰은 꺼 놓으세요.","p":"명사","s":"이해, 취급, 해석","a":"-","l":2},{"id":98,"w":"개량","m":"나쁜 점을 보완하여 더 좋게 고침.","e":"코로나19 백신 개량으로 안정성을 높였다.","p":"명사","s":"개선, 개조","a":"개악","l":2},{"id":99,"w":"개요","m":"간결하게 추려 낸 주요 내용.","e":"오늘 밤에 일어난 사건의 개요를 경찰이 설명했다.","p":"명사","s":"골자, 대의","a":"-","l":2},{"id":100,"w":"검증","m":"검사하여 증명함.","e":"이 차는 성능 검증 테스트를 통과하였다.","p":"명사","s":"논증, 입증","a":"-","l":2},{"id":101,"w":"경위","m":"일이 진행되어 온 과정.","e":"오래된 파일을 샅샅이 뒤져 사건의 경위를 다시 한번 살펴보았다.","p":"명사","s":"경과, 경로, 과정","a":"-","l":2},{"id":102,"w":"계열","m":"서로 관련이 있거나 유사한 점이 있어서 한 갈래로 이어지는 계통이나 조직.","e":"염증이 생겼을 때는 주로 항생제 계열의 약을 먹는다.","p":"명사","s":"계통","a":"-","l":2},{"id":103,"w":"계통","m":"일정한 체계에 따라 서로 관련되어 있는 부분들의 통일적 조직.","e":"저는 전기 계통의 일을 합니다.","p":"명사","s":"갈래, 부문","a":"-","l":2},{"id":104,"w":"고안","m":"연구하여 새로운 안을 생각해 냄. 또는 그 안.","e":"레오나르도 다빈치는 그 당시에는 생각할 수 없는 독창적인 디자인들을 고안하였다.","p":"명사","s":"개발, 궁리, 발명","a":"-","l":2},{"id":105,"w":"구축","m":"체제, 체계 따위의 기초를 닦아 세움.","e":"지수는 글을 잘 쓰기 위해 자신의 글의 구조를 잘 구축해 나가기 시작했다.","p":"명사","s":"수립, 건설","a":"-","l":2},{"id":106,"w":"근사하다","m":"거의 같다.","e":"할인 매장에서 파는 물품들의 가격은 1,000원에서 2,000원 사이로 거의 근사하다.","p":"형용사","s":"유사","a":"-","l":2},{"id":107,"w":"근접","m":"가까이 접근함.","e":"아쉽게도 그 우주선은 달에 근접하지 못하였다.","p":"명사","s":"접근","a":"-","l":2},{"id":108,"w":"논거","m":"어떤 이론이나 논리, 논설 따위의 근거.","e":"글쓴이가 제시하는 논거를 살펴보자.","p":"명사","s":"근거, 논리, 논증","a":"-","l":2},{"id":109,"w":"논점","m":"논의(論議)나 논쟁(論爭) 따위의 중심이 되는 문제점.","e":"사회자는 토론이 논점에서 벗어나면 토론자들에게 주의를 주었다.","p":"명사","s":"요점, 핵심","a":"-","l":2},{"id":110,"w":"논증","m":"옳고 그름을 이유를 들어 밝힘. 또는 그 근거나 이유.","e":"과학자는 가설을 세우고 실험을 통해 이 가설을 증명하여, 새로운 이론이 합리적임을 논증하였다.","p":"명사","s":"검증, 논거, 변론","a":"-","l":2},{"id":111,"w":"논지","m":"논하는 말이나 글의 취지.","e":"글의 제목을 살펴보는 것이 글쓴이의 논지를 파악하는 데 도움이 된다.","p":"명사","s":"논의, 요지, 취지","a":"-","l":2},{"id":112,"w":"논하다","m":"의견이나 이론을 조리 있게 말하다.","e":"디지털 기기가 교육에 미칠 영향을 논하다.","p":"동사","s":"논의하다, 설명하다","a":"-","l":2},{"id":113,"w":"단편적","m":"전반에 걸치지 않고 한 부분에 국한된 것.","e":"사건에 대한 단편적 사실만으로 그 사람의 말을 믿기는 어렵다.","p":"명사","s":"국부적, 부분적, 단면적","a":"전면적, 전체적","l":2},{"id":114,"w":"도출","m":"판단이나 결론 따위를 이끌어 냄.","e":"그 문제의 해결 방안을 도출하였습니다.","p":"명사","s":"유추, 추론","a":"-","l":2},{"id":115,"w":"동향","m":"사람들의 사고, 사상, 활동이나 일의 형세 따위가 움직여 가는 방향.","e":"K-pop 시장의 동향을 알기 위해, 다양한 국가의 K-pop 팬들에게 설문조사를 했다.","p":"명사","s":"경향","a":"-","l":2},{"id":116,"w":"동화","m":"성질, 양식(樣式), 사상 따위가 다르던 것이 서로 같게 됨.","e":"다큐멘터리를 보면서 툰드라 유목 민족의 사상과 삶의 양식에 동화가 되었다.","p":"명사","s":"적응, 화합","a":"-","l":2},{"id":117,"w":"모색","m":"일이나 사건 따위를 해결할 수 있는 방법이나 실마리를 더듬어 찾음.","e":"우리는 머리를 맞대고 해결 방안을 모색했다.","p":"명사","s":"궁리, 도모","a":"-","l":2},{"id":118,"w":"모순","m":"어떤 사실의 앞뒤, 또는 두 사실이 이치상 어긋나서 서로 맞지 않음을 이르는 말.","e":"종교가 있는 사람이 다른 사람을 괴롭히는 것은 모순적 태도야.","p":"명사","s":"배반, 부조리","a":"-","l":2},{"id":119,"w":"발산","m":"감정 따위를 밖으로 드러내어 해소함. 또는 분위기 따위를 한껏 드러냄.","e":"슬픔의 발산을 통해 스트레스가 감소될 수 있다.","p":"명사","s":"방출, 배설, 해소","a":"-","l":2},{"id":120,"w":"방향성","m":"방향이 나타내는 특성. 또는 방향에 따라 제약되는 특성.","e":"학급 회의를 통해 우리 학급의 방향성을 정하기로 했다.","p":"명사","s":"지향성","a":"-","l":2},{"id":121,"w":"배제","m":"받아들이지 아니하고 물리쳐 제외함.","e":"그는 이전에 있었던 사건들로 인해 이번 인사 이동에서 배제되었다.","p":"명사","s":"배척, 소외, 제외","a":"-","l":2},{"id":122,"w":"변모","m":"모양이나 모습이 달라지거나 바뀜. 또는 그 모양이나 모습.","e":"과거와 현재의 자료를 비교하면 우리말의 변모를 알 수 있다.","p":"명사","s":"변신, 변형, 변화","a":"-","l":2},{"id":123,"w":"변천","m":"세월의 흐름에 따라 바뀌고 변함.","e":"시대에 따라 교복 착용도 변천이 있어 왔다.","p":"명사","s":"변이, 전이","a":"-","l":2},{"id":124,"w":"병합","m":"둘 이상의 기구나 단체, 나라 따위가 하나로 합쳐짐. 또는 그렇게 만듦.","e":"너무 많은 학생이 전학을 가는 바람에 두 학급이 병합되었다.","p":"명사","s":"합병","a":"-","l":2},{"id":125,"w":"보편","m":"모든 것에 두루 미치거나 통함. 또는 그런 것.","e":"도둑질을 금지하는 것은 세계 어느 나라에서나 보편적인 법이다.","p":"명사","s":"공통, 일반","a":"특수","l":2},{"id":126,"w":"본질","m":"본디부터 가지고 있는 사물 자체의 성질이나 모습.","e":"그는 사건의 본질을 회피하는 대답만 하여 주변을 답답하게 만들고 있다.","p":"명사","s":"근본, 성격, 성질","a":"-","l":2},{"id":127,"w":"부각","m":"어떤 사물을 특징지어 두드러지게 함.","e":"그는 화려한 말솜씨로 자신의 장점을 부각하는 실력이 뛰어나다.","p":"명사","s":"강조","a":"-","l":2},{"id":128,"w":"분화","m":"단순하거나 등질인 것에서 복잡하거나 이질인 것으로 변함.","e":"도시 내부의 지역 분화의 원인은 다음과 같다.","p":"명사","s":"복잡화, 세분화, 이질화","a":"-","l":2},{"id":129,"w":"상대적","m":"서로 맞서거나 비교되는 관계에 있는 것.","e":"이 재킷은 다른 옷에 비해 상대적으로 팔이 짧게 나왔다.","p":"명사","s":"대조적, 비교적","a":"절대적","l":2},{"id":130,"w":"상생","m":"둘 이상이 서로 북돋우며 다 같이 잘 살아감.","e":"나라가 균형 있게 발전하기 위해서는 수도권과 지방이 상생해야 한다.","p":"명사","s":"-","a":"상충, 상극","l":2},{"id":131,"w":"상용","m":"일상적으로 씀.","e":"나는 건강을 위해 영양제를 상용하고 있다.","p":"명사","s":"통용, 실용, 사용","a":"-","l":2},{"id":132,"w":"선별","m":"가려서 따로 나눔.","e":"이 귤은 기계로 당도를 측정하는 선별 작업을 거쳐 훨씬 맛이 좋아요.","p":"명사","s":"구별, 구분","a":"-","l":2},{"id":133,"w":"연쇄","m":"사물이나 현상이 사슬처럼 서로 이어져 통일체를 이룸.","e":"에스컬레이터에서 발을 헛디뎌 내 앞에 서 있던 사람들도 연쇄적으로 넘어지기 시작했다.","p":"명사","s":"연관, 연속","a":"-","l":2},{"id":134,"w":"영구","m":"어떤 상태가 시간상으로 무한히 이어짐.","e":"이체 수수료가 영구 면제되는 혜택이 제공된다.","p":"명사","s":"무궁","a":"-","l":2},{"id":135,"w":"영구적","m":"오래도록 변하지 아니하는 것.","e":"국민들은 전쟁 없는 영구적 평화를 원한다.","p":"명사","s":"항구적","a":"순간적, 일시적, 임시적","l":2},{"id":136,"w":"예견","m":"앞으로 일어날 일을 미리 짐작함.","e":"충분히 예견할 수 있었던 사고를 막지 못했다.","p":"명사","s":"예상, 선견","a":"-","l":2},{"id":137,"w":"옹호","m":"두둔하고 편들어 지킴.","e":"사형 제도를 옹호하는 사람들은 사형 제도가 범죄를 줄일 수 있다고 주장한다.","p":"명사","s":"두둔, 변호, 보호","a":"-","l":2},{"id":138,"w":"완비","m":"빠짐없이 완전히 갖춤.","e":"A회사는 신속한 업무 처리를 위한 시스템을 완비하였다.","p":"명사","s":"구비","a":"-","l":2},{"id":139,"w":"완충","m":"대립하는 것 사이에서 불화나 충돌을 누그러지게 함.","e":"그는 아파트 층간 소음을 완충하는 소재를 개발했다.","p":"명사","s":"완화","a":"-","l":2},{"id":140,"w":"완화","m":"긴장된 상태나 급박한 것을 느슨하게 함.","e":"재치 있는 농담은 긴장된 분위기 완화에 도움이 된다.","p":"명사","s":"완충, 이완","a":"긴장","l":2},{"id":141,"w":"왜곡","m":"사실과 다르게 해석하거나 그릇되게 함.","e":"왜곡된 역사를 바로잡기 위해 여러 단체들이 힘을 모았다.","p":"명사","s":"곡해, 오해","a":"-","l":2},{"id":142,"w":"외면적","m":"겉으로 나타난 모양에만 관계된 것.","e":"외면적 가치보다는 내면의 힘을 길러야 한다.","p":"명사","s":"외적, 표면적, 외부적","a":"내면적","l":2},{"id":143,"w":"운용","m":"무엇을 움직이게 하거나 부리어 씀.","e":"이 제도는 내년까지만 운용한다.","p":"명사","s":"사용, 운영, 이용","a":"-","l":2},{"id":144,"w":"원천","m":"사물의 근원.","e":"인상주의 작가들의 창작 원천은 눈으로 본 순간을 표현하는 것이었다.","p":"명사","s":"근본, 근원","a":"-","l":2},{"id":145,"w":"원형","m":"복잡하고 다양한 모습으로 바뀌기 이전의 단순한 모습.","e":"단어의 원형을 찾아보는 습관으로 어휘력을 길렀다.","p":"명사","s":"으뜸꼴","a":"-","l":2},{"id":146,"w":"유발","m":"어떤 것이 다른 일을 일어나게 함.","e":"과속은 교통사고를 유발한다.","p":"명사","s":"야기, 초래, 촉발","a":"-","l":2},{"id":147,"w":"유의미","m":"의미가 있음.","e":"그 강연 주제는 나에게 매우 유의미한 것이었다.","p":"명사","s":"-","a":"무의미, 무가치","l":2},{"id":148,"w":"유인","m":"주의나 흥미를 일으켜 꾀어냄.","e":"낚시꾼은 미끼로 물고기를 유인해 잡는다.","p":"명사","s":"유도","a":"-","l":2},{"id":149,"w":"유입","m":"문화, 지식, 사상 따위가 들어옴.","e":"외래 문화의 유입은 우리의 식생활에 많은 변화를 끼쳤다.","p":"명사","s":"도입, 수입","a":"-","l":2},{"id":150,"w":"유한","m":"수(數), 양(量), 공간, 시간 따위에 일정한 한도나 한계가 있음.","e":"석유는 유한성이 있기 때문에 대체할 수 있는 에너지원에 대한 연구를 해야 한다.","p":"명사","s":"-","a":"무한","l":2},{"id":151,"w":"응집","m":"한군데에 엉겨서 뭉침.","e":"그 음악은 서로 다른 세대의 사람들을 응집하게 했다.","p":"명사","s":"결집, 응결, 집중","a":"-","l":2},{"id":152,"w":"의식적","m":"어떤 것을 인식하거나 자각하면서 일부러 하는.","e":"선생님이 앞에 계셔서 의식적으로 바닥의 쓰레기를 주웠다.","p":"명사","s":"의도적, 자각적","a":"무의식적, 자동적","l":2},{"id":153,"w":"의의","m":"어떤 사실이나 행위 따위가 갖는 중요성이나 가치.","e":"학급 회의는 우리 반 친구들의 화합을 이끌어냈다는 점에서 매우 의의가 있었어.","p":"명사","s":"가치","a":"-","l":2},{"id":154,"w":"이의","m":"다른 의견이나 논의.","e":"나의 의견에 친구가 이의를 제기했다.","p":"명사","s":"반대, 반론, 이견","a":"-","l":2},{"id":155,"w":"이차적","m":"어떤 사물이나 현상이 근본적ㆍ중심적인 것에 비하여 부수적인 것.","e":"찢어진 상처 옆에 생긴 멍은 이차적인 문제였다.","p":"명사","s":"부가적, 부수적, 부차적","a":"일차적, 근본적, 우선적, 중심적","l":2},{"id":156,"w":"이행","m":"실제로 행함.","e":"이번 약속은 반드시 이행하도록 노력해야 한다.","p":"명사","s":"거행, 실시, 실천","a":"-","l":2},{"id":157,"w":"인위적","m":"자연의 힘이 아닌 사람의 힘으로 이루어지는.","e":"일산호수공원의 호수는 자연적으로 만들어진 호수가 아니라 인위적으로 만들어진 호수이다.","p":"관형사","s":"인공적, 작위적","a":"자연적, 천연적","l":2},{"id":158,"w":"인접","m":"이웃하여 있음. 또는 옆에 닿아 있음.","e":"인접 강대국의 정세를 세심히 살펴 외교 전략을 수립해야 한다.","p":"명사","s":"밀접, 연접, 이웃","a":"-","l":2},{"id":159,"w":"인지","m":"어떤 사실을 인정하여 앎.","e":"그는 상황의 위험성을 인지했다.","p":"명사","s":"인식, 인정, 지각","a":"-","l":2},{"id":160,"w":"일차적","m":"근본적이고 원초적인 것.","e":"언어는 의사소통에서 가장 으뜸이 되는 일차적 수단이다.","p":"명사","s":"근본적, 우선적, 중심적","a":"이차적","l":2},{"id":161,"w":"일탈","m":"정하여진 영역 또는 본디의 목적이나 길, 사상, 규범, 조직 따위로부터 빠져 벗어남.","e":"학생 일탈을 예방하기 위한 생활 교육이 강화되었다.","p":"명사","s":"이탈, 탈선","a":"-","l":2},{"id":162,"w":"자질","m":"어떤 분야의 일에 대한 능력이나 실력의 정도.","e":"우리 학교는 학생들의 개성과 자질을 계발하는 것을 목표로 한다.","p":"명사","s":"능력, 바탕, 실력","a":"-","l":2},{"id":163,"w":"잠재성","m":"겉으로 나타나지 않고 속에 숨어 있는 성질.","e":"흥민이는 어릴 때부터 축구에 대한 잠재성을 지니고 있었다.","p":"명사","s":"가능성","a":"-","l":2},{"id":164,"w":"장려","m":"좋은 일에 힘쓰도록 북돋아 줌.","e":"정부는 에너지 절감 방안 연구를 장려한다.","p":"명사","s":"권유, 권장","a":"-","l":2},{"id":165,"w":"재개","m":"어떤 활동이나 회의 따위를 한동안 중단했다가 다시 시작함.","e":"코로나19 이후 중단되었던 행사를 올해부터 재개한다.","p":"명사","s":"계속","a":"-","l":2},{"id":166,"w":"재현","m":"다시 나타남. 또는 다시 나타냄.","e":"친구가 선생님의 목소리를 완벽하게 재현하자 교실은 웃음바다가 되었다.","p":"명사","s":"재생, 표현, 표상","a":"-","l":2},{"id":167,"w":"쟁점","m":"서로 다투는 중심이 되는 점. ≒이슈.","e":"문제를 효과적으로 해결하기 위해서는 논의의 쟁점을 분명히 파악해야 한다.","p":"명사","s":"논점, 이슈","a":"-","l":2},{"id":168,"w":"저조","m":"활동이나 감정이 왕성하지 못하고 침체함.","e":"겨울이 되자 백신 추가 접종률이 저조해졌다.","p":"명사","s":"저하, 침체","a":"고조","l":2},{"id":169,"w":"저지","m":"막아서 못하게 함.","e":"화재 현장 진입의 저지는 안전을 위해 필요하다.","p":"명사","s":"금지, 제지, 제어","a":"-","l":2},{"id":170,"w":"저하","m":"정도, 수준, 능률 따위가 떨어져 낮아짐.","e":"요즘 학생들은 규칙적인 운동을 하지 않아 체력 저하가 심하다.","p":"명사","s":"저조","a":"-","l":2},{"id":171,"w":"적대","m":"적으로 대함. 또는 적과 같이 대함.","e":"두 나라는 미사일 발사 등 적대 행위를 멈추기로 합의했다.","p":"명사","s":"대적","a":"-","l":2},{"id":172,"w":"전면","m":"(일부 명사 앞에 쓰여) 모든 면. 또는 모든 부문.","e":"폭설로 도로가 전면 통제되었다.","p":"명사","s":"전체","a":"부분","l":2},{"id":173,"w":"전용","m":"남과 공동으로 쓰지 아니하고 혼자서만 씀.","e":"코로나19 감염자들은 감염자 전용 병실을 사용한다.","p":"명사","s":"독점, 전유","a":"겸용, 공용","l":2},{"id":174,"w":"접합","m":"한데 대어 붙임. 또는 한데 닿아 붙음.","e":"정형외과에 가면 부러진 뼈를 접합할 수 있다.","p":"명사","s":"연결","a":"-","l":2},{"id":175,"w":"정당성","m":"사리에 맞아 옳고 정의로운 성질.","e":"그는 사람들의 지지를 통해 자신의 주장에 정당성을 얻으려 하고 있다.","p":"명사","s":"-","a":"부당성","l":2},{"id":176,"w":"정점","m":"사물의 진행이나 발전이 최고의 경지에 달한 상태.","e":"정점에 다다르다.","p":"명사","s":"극한, 꼭대기","a":"-","l":2},{"id":177,"w":"제기","m":"의견이나 문제를 내어놓음.","e":"스마트폰을 오래 사용하는 것에 대한 문제점을 제기하며, 교내 스마트폰 사용을 반대하였다.","p":"명사","s":"제시, 제안, 제언","a":"-","l":2},{"id":178,"w":"제어","m":"상대편을 억눌러서 제 마음대로 다룸.","e":"그 강아지는 무척 사나워서 우리 언니만 제어가 가능하다.","p":"명사","s":"억제, 절제, 통제","a":"-","l":2},{"id":179,"w":"종결","m":"일을 끝냄.","e":"범인이 검거됨에 따라 사건이 종결되었다.","p":"명사","s":"결론, 결말","a":"-","l":2},{"id":180,"w":"주기적","m":"일정한 간격을 두고 되풀이하여 진행하거나 나타나는 것.","e":"엘리베이터는 한 달에 한 번 주기적으로 안전 점검을 해야 한다.","p":"명사","s":"간헐적","a":"-","l":2},{"id":181,"w":"주류","m":"사상이나 학술 따위의 주된 경향이나 갈래.","e":"이 그림은 주류 미술에서 벗어나 있다.","p":"명사","s":"-","a":"비주류","l":2},{"id":182,"w":"주체","m":"어떤 단체나 물건의 주가 되는 부분.","e":"내 삶의 주체는 나 자신이다.","p":"명사","s":"-","a":"객체","l":2},{"id":183,"w":"중재","m":"분쟁에 끼어들어 쌍방을 화해시킴.","e":"교실에서 일어나는 갈등은 담임 선생님이 중재를 한다.","p":"명사","s":"알선, 조정","a":"-","l":2},{"id":184,"w":"증강","m":"수나 양을 늘리어 더 강하게 함.","e":"이번 반 대항 축구 대회에서 이기기 위해서는 수비수 증강이 필요해.","p":"명사","s":"강화","a":"-","l":2},{"id":185,"w":"증대","m":"양이 많아지거나 규모가 커짐. 또는 양을 늘리거나 규모를 크게 함.","e":"농가의 소득 증대를 위해 힘쓰고 있다.","p":"명사","s":"증진, 증가","a":"-","l":2},{"id":186,"w":"증진","m":"기운이나 세력 따위가 점점 더 늘어 가고 나아감.","e":"체력을 증진하기 위해 운동을 열심히 했다.","p":"명사","s":"신장, 증대, 촉진","a":"감퇴","l":2},{"id":187,"w":"지각","m":"사물의 이치나 도리를 분별하는 능력.","e":"게임에 중독되면 지각 능력이 현저히 떨어지게 된다.","p":"명사","s":"감각, 깨달음","a":"-","l":2},{"id":188,"w":"진취적","m":"적극적으로 나아가 일을 이룩하는 것.","e":"목표를 정했다면 진취적 자세로 도전하자.","p":"명사","s":"개방적, 능동적, 발전적","a":"-","l":2},{"id":189,"w":"질적","m":"사물의 속성, 가치, 유용성, 등급 따위의 총체와 관련된 것.","e":"이 상품이 비싼 이유는 소재와 기능 면에서 질적으로 우수하기 때문이다.","p":"명사","s":"본질적","a":"양적, 피상적, 수량적","l":2},{"id":190,"w":"창출","m":"전에 없던 것을 처음으로 생각하여 지어내거나 만들어 냄.","e":"그는 아무도 생각하지 못했던 분야에서 수익을 창출해 냈다.","p":"명사","s":"발명, 생산, 창조","a":"-","l":2},{"id":191,"w":"체제","m":"사회를 하나의 유기체로 볼 때에, 그 조직이나 양식, 또는 그 상태를 이르는 말.","e":"중앙 집권 체제.","p":"명사","s":"조직, 스타일","a":"-","l":2},{"id":192,"w":"추론","m":"미루어 생각하여 논함.","e":"이번 모의평가에서 의미 추론 유형은 전반적으로 쉽게 출제되었다.","p":"명사","s":"유추, 논리, 도출","a":"-","l":2},{"id":193,"w":"추세","m":"어떤 현상이 일정한 방향으로 나아가는 경향.","e":"우리나라의 출생률이 계속해서 감소하는 추세를 보이고 있다.","p":"명사","s":"경향, 유행","a":"-","l":2},{"id":194,"w":"취지","m":"어떤 일의 근본이 되는 목적이나 긴요한 뜻.","e":"환경 동아리는 환경을 보호하자는 취지로 만들어졌다.","p":"명사","s":"목적, 요지, 의도","a":"-","l":2},{"id":195,"w":"퇴보","m":"정도나 수준이 이제까지의 상태보다 뒤떨어지거나 못하게 됨.","e":"이에 대해 과거로 퇴보하는 조치라는 의견이 나왔다.","p":"명사","s":"후진","a":"-","l":2},{"id":196,"w":"퇴화","m":"진보 이전의 상태로 되돌아감.","e":"닭은 날개가 퇴화되어 날지 못한다.","p":"명사","s":"퇴보, 퇴행, 후퇴","a":"전진","l":2},{"id":197,"w":"특질","m":"특별한 기질이나 성질.","e":"이 금관은 화려한 귀족 문화의 특질을 반영하고 있다.","p":"명사","s":"개성, 성질, 특성","a":"-","l":2},{"id":198,"w":"평면적","m":"겉으로 나타난 일반적인 사실만을 논의하거나 표현하는 것.","e":"한 사람의 성격은 다양해서 평면적으로만 보면 안 된다.","p":"명사","s":"표면적, 피상적","a":"입체적","l":2},{"id":199,"w":"표본","m":"본보기로 삼을 만한 것.","e":"그는 훌륭한 지도자의 표본이다.","p":"명사","s":"견본, 본보기","a":"-","l":2},{"id":200,"w":"하한선","m":"더 이상 내려갈 수 없는 한계선.","e":"소득 기준의 하한선이 완화되면서 학자금 대출의 문턱이 낮아졌다.","p":"명사","s":"-","a":"상한선","l":2},{"id":201,"w":"할당","m":"몫을 갈라 나눔. 또는 그 몫.","e":"몇 가지 작업을 각 조별로 할당했다.","p":"명사","s":"배당, 배분, 배치","a":"-","l":2},{"id":202,"w":"향후","m":"이것에 뒤이어 오는 때나 자리.","e":"향후 며칠 간은 계속 상황을 살펴보고 결정하는 것이 좋겠다.","p":"명사","s":"차후, 이후","a":"-","l":2},{"id":203,"w":"현황","m":"현재의 상황.","e":"이번 달 신제품 판매 현황에 대해 보고하겠습니다.","p":"명사","s":"상태, 상황, 현상","a":"-","l":2},{"id":204,"w":"협의","m":"둘 이상의 사람이 서로 협력하여 의논함.","e":"반 친구들과 협의하여 선생님 결혼 선물을 준비했다.","p":"명사","s":"의논, 타협, 토의","a":"-","l":2},{"id":205,"w":"형상","m":"사물의 생긴 모양이나 상태.","e":"도자기는 조선 백자의 형상을 하고 있다.","p":"명사","s":"모습, 모양","a":"-","l":2},{"id":206,"w":"확증","m":"확실히 증명함. 또는 그런 증거.","e":"그는 자신의 주장을 확증하기 위해 여러 가지 증거를 제시했다.","p":"명사","s":"검증, 증거, 증명","a":"-","l":2},{"id":207,"w":"획기적","m":"어떤 과정이나 분야에서 전혀 새로운 시기를 열어 놓을 만큼 뚜렷이 구분되는 것.","e":"고속도로 주행 유도선으로 교통사고 발생이 획기적으로 줄었다.","p":"명사","s":"기념비적, 기록적, 역사적, 사적","a":"-","l":2},{"id":208,"w":"후천적","m":"성질, 체질, 질환 따위가 태어난 후에 얻어진 것.","e":"키는 유전적인 요소도 작용하지만, 후천적인 생활 습관에 따라서도 커질 수 있다.","p":"명사","s":"-","a":"선천적, 본유적","l":2},{"id":209,"w":"간극","m":"두 가지 사건, 두 가지 현상 사이의 틈.","e":"다툼이 있던 두 친구의 의견에는 큰 간극이 있었다.","p":"명사","s":"거리, 차이","a":"-","l":3},{"id":210,"w":"개관","m":"전체를 대강 살펴봄. 또는 그런 것.","e":"사회 선생님은 새로운 단원의 학습을 시작하기 전 배울 내용을 짧게 개관한다.","p":"명사","s":"개괄","a":"-","l":3},{"id":211,"w":"개론","m":"내용을 대강 추려서 서술함. 또는 그런 것.","e":"나는 정치에 관심이 많아서 이번 학기에 정치학 개론 수업을 들을 생각이야.","p":"명사","s":"개괄, 개략, 개설","a":"-","l":3},{"id":212,"w":"객체","m":"『철학』 작용의 대상이 되는 쪽.","e":"만 18세 청소년이 참여하는 선거권의 확대는 학생들의 참정권 보장 및 사회의 객체에서 주체로 변화되는 계기가 되었다.","p":"명사","s":"-","a":"주체","l":3},{"id":213,"w":"결부","m":"일정한 사물이나 현상을 서로 연관시킴.","e":"글을 읽고 자신이 겪은 일과 결부하여 해석하였다.","p":"명사","s":"관련, 연결, 연관","a":"-","l":3},{"id":214,"w":"경시","m":"대수롭지 않게 보거나 업신여김.","e":"이번 사고는 경제적 이익만을 추구하고 안전을 경시하였기 때문에 발생하였다.","p":"명사","s":"괄시, 멸시, 무시","a":"-","l":3},{"id":215,"w":"고양","m":"정신이나 기분 따위를 북돋워서 높임.","e":"예술은 인간의 상상력을 고양시킨다.","p":"명사","s":"격려, 고무, 고취","a":"-","l":3},{"id":216,"w":"고착","m":"어떤 상황이나 현상이 굳어져 변하지 않음.","e":"저출산 고령화는 한국 경제의 경기 침체로 인한 저성장의 고착화가 우려된다.","p":"명사","s":"고정, 정착","a":"-","l":3},{"id":217,"w":"고찰","m":"어떤 것을 깊이 생각하고 연구함.","e":"진로 결정을 위해 직업에 관한 고찰이 필요하다.","p":"명사","s":"연구, 조사","a":"-","l":3},{"id":218,"w":"고취","m":"힘을 내도록 격려하여 용기를 북돋움.","e":"감독은 지난 경기에 져서 실망한 선수들의 의욕을 고취하기 위해 노력했다.","p":"명사","s":"격려, 고무","a":"-","l":3},{"id":219,"w":"관념","m":"현실에 의하지 않는 추상적이고 공상적인 생각.","e":"기존의 관념에 사로잡히면 새로운 시도를 하기 어렵다.","p":"명사","s":"개념","a":"-","l":3},{"id":220,"w":"교섭","m":"어떤 일을 이루기 위하여 서로 의논하고 절충함.","e":"서로가 만족할 만한 결정을 내리기 위해서는 여러 차례 교섭할 필요가 있다.","p":"명사","s":"의논, 타협","a":"-","l":3},{"id":221,"w":"국면","m":"어떤 일이 벌어진 장면이나 형편.","e":"식당의 손님이 급격히 줄어 가게 운영이 어려운 국면에 처했다.","p":"명사","s":"장면, 형편","a":"-","l":3},{"id":222,"w":"국한","m":"범위를 일정한 부분에 한정함.","e":"K-pop 가수들의 무대는 한국에 국한되지 않고 세계로 뻗어나가는 중이다.","p":"명사","s":"제한, 한정","a":"-","l":3},{"id":223,"w":"궁극적","m":"더할 나위 없는 지경에 도달하는 것.","e":"삶의 궁극적 목적은 행복이다.","p":"명사","s":"결정적, 극단적, 최종적","a":"-","l":3},{"id":224,"w":"귀속","m":"재산이나 영토, 권리 따위가 특정 주체에 붙거나 딸림.","e":"발굴된 유물들은 국가에 귀속되었다.","p":"명사","s":"부속, 소속","a":"-","l":3},{"id":225,"w":"규명","m":"어떤 사실을 자세히 따져서 바로 밝힘.","e":"WHO는 코로나19 바이러스 원인을 규명하기 위해 노력하고 있다.","p":"명사","s":"판명","a":"-","l":3},{"id":226,"w":"근간","m":"사물의 바탕이나 중심이 되는 중요한 것.","e":"말과 글은 인류 문화 발전의 근간이다.","p":"명사","s":"기초","a":"-","l":3},{"id":227,"w":"내재","m":"어떤 사물이나 범위의 안에 들어 있음. 또는 그런 존재.","e":"그 놀이 기구는 안전사고의 위험성이 내재되어 있어 교체되었다.","p":"명사","s":"-","a":"외재","l":3},{"id":228,"w":"내포","m":"어떤 성질이나 뜻 따위를 속에 품음.","e":"그림책을 읽을 때는 그림이 내포하고 있는 의미도 읽어내야 한다.","p":"명사","s":"포함, 암시, 배태","a":"-","l":3},{"id":229,"w":"다층","m":"여러 층.","e":"5층으로 이루어진 이 건물의 다층 구조를 이해하면, 이 건물의 예술적 가치와 아름다움을 느낄 수 있다.","p":"명사","s":"-","a":"단층","l":3},{"id":230,"w":"도모","m":"어떤 일을 이루기 위하여 대책과 방법을 세움.","e":"반 친구들과 화합을 도모하기 위해 농구를 했다.","p":"명사","s":"강구, 계획, 기도","a":"-","l":3},{"id":231,"w":"도식","m":"사물의 구조, 관계, 변화 상태 따위를 일정한 양식으로 나타낸 그림. 또는 그 양식.","e":"회사 조직의 구조를 도식으로 나타내다.","p":"명사","s":"형식","a":"-","l":3},{"id":232,"w":"동태","m":"움직이거나 변하는 모습.","e":"선생님이 학생들의 동태를 살핀다.","p":"명사","s":"형편","a":"-","l":3},{"id":233,"w":"매개","m":"둘 사이에서 양편의 관계를 맺어 줌.","e":"펜팔은 편지를 매개로 모르는 사람과 대화를 나누는 활동이다.","p":"명사","s":"가교, 다리","a":"-","l":3},{"id":234,"w":"매개체","m":"둘 사이에서 어떤 일을 맺어 주는 것.","e":"사진은 추억을 불러일으키는 매개체이다.","p":"명사","s":"매체","a":"-","l":3},{"id":235,"w":"맹목적","m":"주관이나 원칙이 없이 덮어놓고 행동하는 것.","e":"부모는 자식을 맹목적으로 사랑하는 것을 유의해야 한다.","p":"명사","s":"기계적, 무비판적, 무조건적","a":"비판적, 조건적","l":3},{"id":236,"w":"맹점","m":"미처 생각이 미치지 못한, 모순되는 점이나 틈.","e":"우리 팀은 토론이 끝나기 전에 상대 팀 근거의 결정적인 맹점을 찾았다.","p":"명사","s":"취약성, 취약점","a":"-","l":3},{"id":237,"w":"메커니즘","m":"사물의 작용 원리나 구조.","e":"경제에서는 생산과 소비의 메커니즘을 이해하는 것이 중요하다.","p":"명사","s":"기구, 원리, 장치","a":"-","l":3},{"id":238,"w":"명목적","m":"실속은 없고 이름이나 구실만이 갖추어져 있는 것.","e":"명목적 이유만 주장하면 설득력이 떨어진다.","p":"명사","s":"-","a":"실질적","l":3},{"id":239,"w":"미시적","m":"사물이나 현상을 전체적인 면에서가 아니라 개별적으로 포착하여 분석하는 것.","e":"큰 문제일수록 미시적인 관점으로 살펴보아야 해결할 수 있다.","p":"명사","s":"개별적, 세부적","a":"거시적, 전체적","l":3},{"id":240,"w":"방임","m":"돌보거나 간섭하지 않고 제멋대로 내버려 둠.","e":"폭력에 대한 무관심과 방임은 하루속히 고쳐야 한다.","p":"명사","s":"방관","a":"-","l":3},{"id":241,"w":"배척","m":"따돌리거나 거부하여 밀어 내침.","e":"외국 문화를 무조건 배척하는 것이 우리 문화를 지키는 것은 아니다.","p":"명사","s":"거부, 배격, 배제","a":"-","l":3},{"id":242,"w":"배타적","m":"남을 배척하는 것.","e":"외국인에게 배타적인 모습보다는 친절한 모습을 보여주는 것이 좋겠어.","p":"명사","s":"독점적, 폐쇄적","a":"타협적, 포괄적","l":3},{"id":243,"w":"범주","m":"동일한 성질을 가진 부류나 범위.","e":"동물은 포유류, 파충류, 양서류 등의 범주로 구분할 수 있다.","p":"명사","s":"범위, 유형, 종류","a":"-","l":3},{"id":244,"w":"변별","m":"사물의 옳고 그름이나 좋고 나쁨을 가림.","e":"두 물체는 서로 생김새가 비슷하여 변별이 어려웠다.","p":"명사","s":"구별, 판단","a":"-","l":3},{"id":245,"w":"변인","m":"성질이나 모습이 변하는 원인.","e":"대한민국의 주요 가족 형태가 대가족에서 핵가족으로 바뀐 데에는 여러 변인이 있다.","p":"명사","s":"변수, 원인","a":"-","l":3},{"id":246,"w":"변혁","m":"급격하게 바꾸어 아주 달라지게 함.","e":"컴퓨터는 사회, 문화의 전반에 걸쳐 변혁을 가져왔다.","p":"명사","s":"개혁, 혁명","a":"-","l":3},{"id":247,"w":"부연","m":"이해하기 쉽도록 설명을 덧붙여 자세히 말함.","e":"주석이란 부연 설명이 필요할 때 그 내용을 쉽거나 명확하게 풀이하는 것이다.","p":"명사","s":"보충, 부언, 첨언","a":"-","l":3},{"id":248,"w":"비약","m":"논리나 사고방식 따위가 그 차례나 단계를 따르지 아니하고 뛰어넘음.","e":"글을 쓸 때에는 단편적 사실만으로 결론을 내리는 논리적 비약을 삼가야 한다.","p":"명사","s":"급진, 도약","a":"-","l":3},{"id":249,"w":"비약적","m":"지위나 수준 따위가 갑자기 빠른 속도로 높아지거나 향상되는 것.","e":"올해 들어 공부를 열심히 했더니 올해 성적이 작년에 비해 비약적으로 상승했다.","p":"명사","s":"급진적, 불연속적","a":"단계적, 점차적","l":3},{"id":250,"w":"상반","m":"서로 반대되거나 어긋남.","e":"찬성 측과 반대 측의 상반되는 입장을 들어봅시다.","p":"명사","s":"대립, 모순, 배치","a":"-","l":3},{"id":251,"w":"상응하다","m":"서로 응하거나 어울림.","e":"평소 공부하는 양에 상응하는 성적을 받는 것은 당연하다.","p":"동사","s":"대응, 호응","a":"-","l":3},{"id":252,"w":"상충","m":"맞지 아니하고 서로 어긋남.","e":"지속 가능한 성장을 위해서는 개발과 환경 보호의 상충에 대한 균형책이 필요하다.","p":"명사","s":"불일치, 모순","a":"-","l":3},{"id":253,"w":"상통","m":"서로 어떠한 일에 공통되는 부분이 있음.","e":"음악과 미술은 아름다움을 추구한다는 점에서 상통한다.","p":"명사","s":"교류, 호응","a":"-","l":3},{"id":254,"w":"선결","m":"다른 문제보다 먼저 해결하거나 결정함.","e":"문제를 해결하기에 앞서 선결 과제를 결정하는 것이 좋겠다.","p":"명사","s":"선행","a":"-","l":3},{"id":255,"w":"와해","m":"기와가 깨진다는 뜻으로, 조직이나 계획 따위가 산산이 무너지고 흩어짐. 또는 조직이나 계획 따위를 산산이 무너뜨리거나 흩어지게 함.","e":"구성원 간의 잦은 다툼은 모임의 와해를 가져왔다.","p":"명사","s":"붕괴, 파괴, 해소","a":"-","l":3},{"id":256,"w":"용례","m":"쓰고 있는 예. 또는 용법의 보기.","e":"이 낱말을 쉽게 설명하기 위해 일상적으로 쓰이는 표현에 맞게 용례를 만들어 보자.","p":"명사","s":"보기, 본보기, 예","a":"-","l":3},{"id":257,"w":"위계","m":"지위나 계층 따위의 등급.","e":"조선시대에는 위계질서를 엄격하게 지켰다.","p":"명사","s":"계층","a":"-","l":3},{"id":258,"w":"위상","m":"어떤 사물이 다른 사물과의 관계 속에서 가지는 위치나 상태.","e":"월드컵 4강 진출로 우리나라의 위상이 높아졌다.","p":"명사","s":"위치, 지위","a":"-","l":3},{"id":259,"w":"유관","m":"관계나 관련이 있음.","e":"경찰은 유관 기관의 협조를 얻어 수사를 진행하였다.","p":"명사","s":"상관","a":"무관","l":3},{"id":260,"w":"유보","m":"어떤 일을 당장 처리하지 아니하고 나중으로 미루어 둠.","e":"임금 인상에 대해 유보적인 태도를 보였다.","p":"명사","s":"보류, 연기, 유예","a":"-","l":3},{"id":261,"w":"유예","m":"일을 결행하는 데 날짜나 시간을 미룸. 또는 그런 기간.","e":"성욱이는 취업 준비를 위해 대학 졸업을 유예했다.","p":"명사","s":"보류, 연기","a":"-","l":3},{"id":262,"w":"유추","m":"같은 종류의 것 또는 비슷한 것에 기초하여 다른 사물을 미루어 추측하는 일.","e":"앞뒤 문장을 잘 살펴보면 빈칸에 들어갈 낱말이 무엇인지 유추가 가능하다.","p":"명사","s":"귀납, 추론, 추리","a":"-","l":3},{"id":263,"w":"응축","m":"내용의 핵심이 어느 한곳에 집중되어 쌓여 있음.","e":"이 박물관에는 다양한 유물들이 많아 우리나라의 중요한 역사가 응축되어 있다고 할 수 있다.","p":"명사","s":"응결, 응고","a":"-","l":3},{"id":264,"w":"이지적","m":"이지(이성과 지혜를 아울러 이르는 말. 또는 본능이나 감정에 지배되지 않고 지식과 윤리에 따라 사물을 분별하고 깨닫는 능력)로써 행동하거나 판단하는 것.","e":"우리 언니는 아는 것이 매우 많아서, 다른 사람들이 우리 언니에 대해 이지적이라고 말하곤 해.","p":"명사","s":"지성적, 지적","a":"-","l":3},{"id":265,"w":"이질","m":"성질이 다름. 또는 다른 성질.","e":"외국 여행 중에 먹은 음식은 그동안 먹던 음식과 이질적이어서 먹기가 힘들었다.","p":"명사","s":"이형","a":"동질","l":3},{"id":266,"w":"인자","m":"어떤 사물의 원인이 되는 낱낱의 요소나 물질.","e":"질병의 원인이 되는 여러 인자를 파악해보자.","p":"명사","s":"성분, 요소","a":"-","l":3},{"id":267,"w":"일률적","m":"태도나 방식 따위가 한결같은.","e":"현대 사회에서는 일률적이지 않은 유연한 사고 방식이 필요하다.","p":"관형사","s":"규칙적, 획일적","a":"-","l":3},{"id":268,"w":"임의","m":"일정한 기준이나 원칙 없이 하고 싶은 대로 함.","e":"정해진 규칙이나 기준을 적용할 수 없을 때에는 임의적 방법을 통해 해결해야 한다.","p":"명사","s":"무작위","a":"-","l":3},{"id":269,"w":"임의적","m":"일정한 기준이나 원칙 없이 하고 싶은 대로 하는 것.","e":"이 자료는 임의적으로 분류되어 있다.","p":"명사","s":"자의적","a":"강제적, 필수적","l":3},{"id":270,"w":"저해","m":"막아서 못 하도록 해침.","e":"바르지 않은 자세는 키 성장을 저해한다.","p":"명사","s":"방해, 장애","a":"-","l":3},{"id":271,"w":"전락","m":"아래로 굴러떨어짐.","e":"시민들의 혁명 이후 왕은 가장 낮은 신분으로 전락했다.","p":"명사","s":"추락","a":"-","l":3},{"id":272,"w":"전례","m":"(주로 없거나 적다는 뜻의 서술어와 함께 쓰여) 이전부터 있었던 사례. ≒유례.","e":"전례 없는 온라인 개학","p":"명사","s":"관례, 관행, 예","a":"-","l":3},{"id":273,"w":"전이","m":"자리나 위치 따위를 다른 곳으로 옮김.","e":"입술에 생겼던 염증이 입 안까지 전이되었다.","p":"명사","s":"변천, 변화, 이동","a":"-","l":3},{"id":274,"w":"전제","m":"어떠한 사물이나 현상을 이루기 위하여 먼저 내세우는 것.","e":"평화는 지속 가능 발전의 전제 조건이다.","p":"명사","s":"가정, 상정, 여건","a":"-","l":3},{"id":275,"w":"전형","m":"같은 부류의 특징을 가장 잘 나타내고 있는 본보기.","e":"하회는 ‘작은 안동’이라고 해야 할 정도로 안동 문화의 한 전형을 보여 준다.","p":"명사","s":"본보기, 패턴","a":"-","l":3},{"id":276,"w":"절충","m":"서로 다른 사물이나 의견, 관점 따위를 알맞게 조절하여 서로 잘 어울리게 함.","e":"상대방 의견의 절충은 타협에 중요한 요소이다.","p":"명사","s":"조율, 접목","a":"-","l":3},{"id":277,"w":"점유","m":"물건이나 영역, 지위 따위를 차지함.","e":"그는 남의 땅을 무단 점유하여 농사를 짓고 있다.","p":"명사","s":"점거, 차지","a":"-","l":3},{"id":278,"w":"점진적","m":"조금씩 앞으로 나아가는 것.","e":"운동을 꾸준히 하다 보면 몸이 점진적으로 건강해지는 것을 느낄 수 있다.","p":"명사","s":"단계적, 점차적","a":"급진적, 비약적","l":3},{"id":279,"w":"접목","m":"둘 이상의 다른 현상 따위를 알맞게 조화하게 함을 비유적으로 이르는 말.","e":"그 음악가는 국악과 대중가요의 접목을 시도하고 있다.","p":"명사","s":"절충","a":"-","l":3},{"id":280,"w":"정립","m":"정하여 세움.","e":"4차 산업혁명에 대해서는 아직 명확한 개념 정립이 이루어지지 않았다.","p":"명사","s":"설정, 성립","a":"-","l":3},{"id":281,"w":"정오","m":"잘못된 글자나 문구를 바로잡음.","e":"맞춤법 정오표를 잘 확인하여 맞춤법에 맞게 글을 고쳤다.","p":"명사","s":"교정, 정정","a":"-","l":3},{"id":282,"w":"정제","m":"정성을 들여 정밀하게 잘 만듦.","e":"화가 날수록 머릿속에 떠오르는 말을 잘 정제하여 말해야 한다.","p":"명사","s":"정련","a":"-","l":3},{"id":283,"w":"종속","m":"자주성이 없이 주가 되는 것에 딸려 붙음.","e":"경제적 종속을 막으려면 수입-수출국을 다양하게 두어야 한다.","p":"명사","s":"예속","a":"자립","l":3},{"id":284,"w":"종적","m":"어떤 일이나 사물의 관계가 상하(上下)로 연결되어 있는 것.","e":"장군은 병사들과 종적 관계이기에 명령을 내릴 수 있었다.","p":"명사","s":"-","a":"횡적","l":3},{"id":285,"w":"중첩","m":"거듭 겹치거나 포개어짐.","e":"소설은 인물의 갈등을 중첩하여 이야기를 풍부하게 만든다.","p":"명사","s":"중복","a":"-","l":3},{"id":286,"w":"중추","m":"사물의 중심이 되는 중요한 부분.","e":"그는 학교 운영에 있어 중추적인 인물이다.","p":"명사","s":"중심, 핵","a":"-","l":3},{"id":287,"w":"지향","m":"작정하거나 지정한 방향으로 나아감. 또는 그 방향.","e":"우리나라는 평화 통일을 지향한다.","p":"명사","s":"방향, 의향","a":"-","l":3},{"id":288,"w":"진위","m":"참과 거짓 또는 진짜와 가짜를 통틀어 이르는 말.","e":"소문의 진위를 파악하다.","p":"명사","s":"가부, 허실","a":"-","l":3},{"id":289,"w":"진의","m":"속에 품고 있는 참뜻. 또는 진짜 의도.","e":"친구의 잘못을 덮어주기만 하는 상준이의 진의를 도무지 이해할 수 없다.","p":"명사","s":"속뜻, 저의","a":"-","l":3},{"id":290,"w":"집적","m":"모아서 쌓음.","e":"실리콘밸리는 IT 기업이 집적되어있는 지역이다.","p":"명사","s":"적립, 축적","a":"-","l":3},{"id":291,"w":"차등","m":"고르거나 가지런하지 않고 차별이 있음. 또는 그렇게 대함.","e":"업무 성과에 따라 급여에 차등을 두어 지급할 예정입니다.","p":"명사","s":"차별","a":"균등","l":3},{"id":292,"w":"척도","m":"평가하거나 측정할 때 의거할 기준.","e":"행복의 척도는 사람마다 다르다.","p":"명사","s":"기준, 단위","a":"-","l":3},{"id":293,"w":"초석","m":"어떤 사물의 기초를 비유적으로 이르는 말.","e":"꾸준한 노력은 성공의 초석이 될 것이다.","p":"명사","s":"기반, 기초","a":"-","l":3},{"id":294,"w":"초월적","m":"어떠한 한계나 표준, 이해나 자연 따위를 뛰어넘거나 경험과 인식의 범위를 벗어나는 것.","e":"그 영화는 삶과 죽음의 초월적인 경계를 넘나드는 이야기로 관객들에게 큰 감동을 주었다.","p":"명사","s":"고답적, 초인격적","a":"세속적","l":3},{"id":295,"w":"총괄","m":"개별적인 여러 가지를 한데 모아서 묶음.","e":"이제는 관찰한 내용들을 총괄하여 결론을 내는 것이 필요해.","p":"명사","s":"개괄, 일괄, 종합","a":"-","l":3},{"id":296,"w":"총칭","m":"전부를 한데 모아 두루 일컬음. 또는 그런 이름.","e":"민요는 일반 민중의 생활 속에서 전승되는 모든 고전 시가의 총칭이다.","p":"명사","s":"통칭","a":"-","l":3},{"id":297,"w":"추산","m":"짐작으로 미루어 셈함. 또는 그런 셈.","e":"이번 화재로 25억원의 피해를 입은 것으로 추산된다.","p":"명사","s":"계산","a":"-","l":3},{"id":298,"w":"추이","m":"일이나 형편이 시간의 경과에 따라 변하여 나감. 또는 그런 경향.","e":"평균 기온의 변화 추이를 통해 기후 위기를 예상할 수 있다.","p":"명사","s":"경과, 과정","a":"-","l":3},{"id":299,"w":"타율성","m":"자신의 의지와 관계없이 정하여진 원칙이나 규율에 따라 움직이는 성질.","e":"타율성이 강한 사람은 명령이 없으면 정지해버린다는 점에서 로봇과도 같다.","p":"명사","s":"-","a":"자립성, 자율성","l":3},{"id":300,"w":"통찰","m":"예리한 관찰력으로 사물을 꿰뚫어 봄.","e":"그는 기존 이론들과 다른 새로운 통찰을 제공하고 입증했다는 점에서 노벨 물리학상을 수상하게 되었다.","p":"명사","s":"관철, 투시","a":"-","l":3},{"id":301,"w":"통칭","m":"일반적으로 널리 이름. 또는 그런 이름이나 언설.","e":"미술, 음악, 문학 등과 같이 아름다움을 표현하고 창조하는 인간의 활동을 예술이라고 통칭한다.","p":"명사","s":"총칭, 세칭","a":"-","l":3},{"id":302,"w":"파생","m":"사물이 어떤 근원으로부터 갈려 나와 생김.","e":"인상주의로부터 많은 미술 사조들이 파생되었다.","p":"명사","s":"발생, 유래","a":"-","l":3},{"id":303,"w":"하향식","m":"방침이나 정책 따위가 위에서 결정되어 아래로 전달되는 방식.","e":"과거에는 국가가 주도하는 하향식 개발이 주로 이루어졌다.","p":"명사","s":"-","a":"상향식","l":3},{"id":304,"w":"한시적","m":"일정한 기간에 한정되어 있는 것.","e":"동절기에 한시적으로 영업 시간을 단축합니다.","p":"명사","s":"일시적, 임시적, 잠정적","a":"-","l":3},{"id":305,"w":"함양","m":"능력이나 품성 따위를 길러 쌓거나 갖춤.","e":"역사적으로 많은 사람들은 독서를 통해 인격을 함양했다.","p":"명사","s":"도야, 배양, 양성","a":"-","l":3},{"id":306,"w":"현안","m":"이전부터 의논하여 오면서도 아직 해결되지 않은 채 남아 있는 문제나 의안.","e":"이번 회담에서 두 나라의 현안에 관한 논의가 시급하다.","p":"명사","s":"과제, 문제, 숙제","a":"-","l":3},{"id":307,"w":"확충","m":"늘리고 넓혀 충실하게 함.","e":"청소년 문화 체육 시설의 확충은 이번 시장 선거 공약 중 하나이다.","p":"명사","s":"보강, 보완, 확장","a":"-","l":3},{"id":308,"w":"획일적","m":"모두가 한결같아서 다름이 없는.","e":"획일적 교육은 학생들의 다양한 개성을 존중하기 어렵다.","p":"관형사","s":"무차별적, 일률적","a":"-","l":3},{"id":309,"w":"횡적","m":"어떤 일이나 사물의 관계가 가로로 연결되어 있는 것.","e":"회의장 좌석을 횡적으로 배치하였다.","p":"명사","s":"-","a":"종적","l":3},{"id":310,"w":"효용","m":"보람 있게 쓰거나 쓰임. 또는 그런 보람이나 쓸모.","e":"예술 작품은 즐기는 것만으로도 효용이 있다.","p":"명사","s":"가치, 보람, 쓸모","a":"-","l":3},{"id":311,"w":"개괄","m":"중요한 내용이나 줄거리를 대강 추려 냄.","e":"이 글은 본격적인 공부에 들어가기에 앞서 책의 내용에 대해 개괄한 것이다.","p":"명사","s":"개관","a":"-","l":4},{"id":312,"w":"개진","m":"주장이나 사실 따위를 밝히기 위하여 의견이나 내용을 드러내어 말하거나 글로 씀.","e":"나는 학급 회의에서 청소를 방과 후에 하자는 의견에 반대 의견을 개진하였다.","p":"명사","s":"전개, 진술, 피력","a":"-","l":4},{"id":313,"w":"견지","m":"어떤 견해나 입장 따위를 굳게 지니거나 지킴.","e":"그는 회의 안건에 대해 반대 입장을 견지하고 있다.","p":"명사","s":"유지, 지지","a":"-","l":4},{"id":314,"w":"공시적","m":"어떤 시기를 횡적으로 바라보는 것.","e":"80년대 부산, 대구, 광주, 대전에서 쓰이던 말을 조사하는 것은 공시적 관점에서 조사하는 것이다.","p":"명사","s":"-","a":"통시적","l":4},{"id":315,"w":"괴리","m":"서로 어그러져 동떨어짐.","e":"현실과 이상은 언제나 괴리가 있기 마련이다.","p":"명사","s":"간격","a":"-","l":4},{"id":316,"w":"국부적","m":"전체의 어느 한 부분에만 한정되는 것.","e":"국부적 결함이 시스템 전체의 위험을 초래할 수 있다.","p":"명사","s":"단편적, 부분적","a":"일반적","l":4},{"id":317,"w":"귀납","m":"개별적인 특수한 사실이나 원리로부터 일반적이고 보편적인 명제 및 법칙을 유도해 내는 일. 추리 및 사고방식의 하나로, 개연적인 확실성만을 가진다.","e":"과학자들은 귀납 추론을 통해 규칙을 발견했다.","p":"명사","s":"유추, 추리","a":"연역","l":4},{"id":318,"w":"기제","m":"인간의 행동에 영향을 미치는 심리의 작용이나 원리.","e":"그 선수는 관중들의 응원을 통해 경기에서 두려움을 극복할 수 있는 심리적 기제를 갖게 되었다.","p":"명사","s":"기구, 원리, 작용","a":"-","l":4},{"id":319,"w":"당위","m":"마땅히 그렇게 하거나 되어야 하는 것.","e":"인간의 생명을 존중하는 것은 도덕적 당위이다.","p":"명사","s":"필연","a":"-","l":4},{"id":320,"w":"묵시적","m":"직접적으로 말이나 행동으로 드러내지 않고 은연중에 뜻을 나타내 보이는 것.","e":"저는 묵시적 합의가 이루어졌다고 생각했는데 아니었나 봐요.","p":"명사","s":"암묵적","a":"명시적","l":4},{"id":321,"w":"배격","m":"어떤 사상, 의견, 물건 따위를 물리침.","e":"자기 생각과 다르다고 해서 무조건 배격하는 것은 옳지 않다.","p":"명사","s":"배제, 배척, 배타","a":"-","l":4},{"id":322,"w":"상정","m":"어떤 정황을 가정적으로 생각하여 단정함. 또는 그런 단정.","e":"그 단편적인 증거만 보고 나를 범인으로 상정한 것은 섣부른 판단이었다.","p":"명사","s":"가정, 전제, 추정","a":"-","l":4},{"id":323,"w":"연역","m":"『철학』 어떤 명제로부터 추론 규칙에 따라 결론을 이끌어 냄. 또는 그런 과정. 일반적인 사실이나 원리를 전제로 하여 개별적인 사실이나 보다 특수한 다른 원리를 이끌어 내는 추리를 이른다. 경험을 필요로 하지 않는 순수한 사유에 의하여 이루어지며 그 전형은 삼단 논법이다.","e":"소연이는 사람들이 자신의 주장을 빨리 파악할 수 있도록 연역적으로 글을 구성하였다.","p":"명사","s":"유추, 추리","a":"귀납","l":4},{"id":324,"w":"외재","m":"어떤 사물이나 범위 안에 있지 않고 밖에 있음. 또는 그런 존재.","e":"SNS에 일상을 기록하는 것은 기억을 외재화하는 일이다.","p":"명사","s":"-","a":"내재","l":4},{"id":325,"w":"입각하다","m":"어떤 사실이나 주장 따위에 근거를 두어 그 입장에 서다.","e":"그것은 사실에 입각한 주장이 아니다.","p":"동사","s":"근거하다","a":"-","l":4},{"id":326,"w":"저변","m":"한 분야의 밑바탕을 이루는 부분.","e":"김연아의 등장으로 피겨스케이팅에 대한 인기와 관심이 증가했고, 더불어 비인기 스포츠 종목의 저변이 확대되었다.","p":"명사","s":"밑바닥","a":"-","l":4},{"id":327,"w":"정량적","m":"양을 헤아려 정하는 것.","e":"3개의 부서를 한 개로 통합하면 정량적으로 9억원 정도의 예산이 절감될 것이다.","p":"명사","s":"-","a":"정성적","l":4},{"id":328,"w":"정수","m":"사물의 중심이 되는 골자 또는 요점.","e":"백제 금동대향로는 백제 문화의 정수로 평가된다.","p":"명사","s":"요점, 핵심","a":"-","l":4},{"id":329,"w":"주관화","m":"객관적인 사항이 자기 일처럼 보아져 다루어짐. 또는 객관적인 사항을 자기 일처럼 보고 다루는 일.","e":"대상을 주관화하여 이해하면 충분히 공감할 수 있을 거야.","p":"명사","s":"-","a":"객관화","l":4},{"id":330,"w":"주지","m":"주장이 되는 요지나 근본이 되는 중요한 뜻.","e":"수시로 지원하려는 대학 인재상의 주지는 실사구시형 인재이다.","p":"명사","s":"요점, 요지, 취지","a":"-","l":4},{"id":331,"w":"준거","m":"사물의 정도나 성격 따위를 알기 위한 근거나 기준.","e":"아름다움에 대한 판단 준거는 주관적이다.","p":"명사","s":"근거, 기준, 표준","a":"-","l":4},{"id":332,"w":"치환","m":"바꾸어 놓음.","e":"어려운 낱말의 뜻을 짐작할 때는 문장의 앞뒤를 살펴보고 비슷한 낱말로 치환하여 생각해 보면 도움이 된다.","p":"명사","s":"교체, 대체, 전환","a":"-","l":4},{"id":333,"w":"타개","m":"매우 어렵거나 막힌 일을 잘 처리하여 해결의 길을 엶.","e":"식품 회사는 재정난 타개를 위해 해결 방안을 모색 중이다.","p":"명사","s":"극복, 수습, 해결","a":"-","l":4},{"id":334,"w":"피상적","m":"본질적인 현상은 추구하지 아니하고 겉으로 드러나 보이는 현상에만 관계하는 것.","e":"그와 나는 서로에게 중요한 정보는 공유하지 않은 채 피상적인 내용의 대화만 나누었다.","p":"명사","s":"외면적, 평면적, 표면적","a":"-","l":4},{"id":335,"w":"항구적","m":"변하지 아니하고 오래가는 것.","e":"문화재 지정을 통해 문화 유산을 항구적으로 보존하기 위해 노력한다.","p":"명사","s":"영구적","a":"순간적, 일시적, 임시적","l":4}];
+
+    // Web Audio API 간단한 퀴즈 효과음 생성기 (외부 음원 파일 불필요)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      const label = document.getElementById('sound-label');
+      if (label) label.textContent = soundEnabled ? '효과음 ON' : '효과음 OFF';
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          // 경쾌한 상행 2음 (도-미-솔)
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.18, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } else if (type === 'wrong') {
+          // 부드러운 하행 버저음
+          [240, 180].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.12, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.3);
+          });
+        } else if (type === 'start') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        }
+      } catch (e) {}
+    }
+
+    // 한글 초성 추출
+    const CHOSEONG_LIST = [
+      'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ',
+      'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'
+    ];
+
+    function getChoseong(text) {
+      let result = [];
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i) - 0xAC00;
+        if (code >= 0 && code <= 11171) {
+          const choIdx = Math.floor(code / 588);
+          result.push(CHOSEONG_LIST[choIdx]);
+        } else if (text[i] !== ' ') {
+          result.push(text[i]);
+        }
+      }
+      return result;
+    }
+
+    // 상태 변수
+    let currentLevel = 1;
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let isAnswered = false;
+    let userResults = [];
+
+    // 용례 마스킹 토글 UI
+    const maskCheckbox = document.getElementById('opt-mask-example');
+    const maskLabel = document.getElementById('opt-mask-label');
+    maskCheckbox.addEventListener('change', () => {
+      maskLabel.textContent = maskCheckbox.checked ? '켜기 (○○ 가림)' : '끄기 (그대로 표시)';
+    });
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function levelName(lv) {
+      const map = {
+        0: '전체 혼합',
+        1: '1단계 · 기초',
+        2: '2단계 · 보통',
+        3: '3단계 · 심화',
+        4: '4단계 · 고난도'
+      };
+      return map[lv] || `${lv}단계`;
+    }
+
+    function showScreen(screenId) {
+      ['screen-start', 'screen-quiz', 'screen-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+      document.getElementById('btn-home').classList.toggle('hidden', screenId === 'screen-start');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showScreen('screen-start');
+    }
+
+    function startQuiz(level, customPool = null) {
+      playTone('start');
+      currentLevel = level;
+      let pool = customPool;
+      if (!pool) {
+        pool = level === 0 ? VOCAB_DATA : VOCAB_DATA.filter(item => item.l === level);
+      }
+      quizList = shuffle(pool).slice(0, 10);
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      userResults = [];
+      updateStreakUI();
+      showScreen('screen-quiz');
+      renderQuestion();
+    }
+
+    function retrySameLevel() {
+      startQuiz(currentLevel);
+    }
+
+    function retryWrongOnly() {
+      const wrongItems = userResults.filter(r => !r.correct).map(r => r.item);
+      if (wrongItems.length > 0) {
+        startQuiz(currentLevel, wrongItems);
+      }
+    }
+
+    function maskWordInExample(example, word) {
+      if (!maskCheckbox.checked) return example;
+      const stem = word.endsWith('하다') && word.length > 2 ? word.slice(0, -2) : word;
+      const mask = '○'.repeat(stem.length);
+      return example.split(stem).join(mask);
+    }
+
+    function updateStreakUI() {
+      const badge = document.getElementById('streak-badge');
+      if (streak >= 2) {
+        badge.classList.remove('hidden');
+        document.getElementById('streak-count').textContent = streak;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      const item = quizList[currentIndex];
+      const total = quizList.length;
+
+      document.getElementById('badge-level').textContent = levelName(item.l);
+      document.getElementById('q-current').textContent = currentIndex + 1;
+      document.getElementById('q-total').textContent = total;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      // 품사 & 글자 수
+      document.getElementById('q-pos').textContent = item.p;
+      const cleanWord = item.w.replace(/\s+/g, '');
+      document.getElementById('q-length').textContent = `${cleanWord.length}글자`;
+
+      // 초성 타일 (카훗 4색 순환 적용)
+      const choContainer = document.getElementById('q-choseong');
+      choContainer.innerHTML = '';
+      const choArr = getChoseong(cleanWord);
+      choArr.forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = `cho-tile cho-c${idx % 4}`;
+        span.style.animationDelay = `${idx * 0.06}s`;
+        span.textContent = ch;
+        choContainer.appendChild(span);
+      });
+
+      // 4가지 힌트 렌더링
+      document.getElementById('q-meaning').textContent = item.m;
+      document.getElementById('q-example').textContent = maskWordInExample(item.e, item.w);
+      document.getElementById('q-synonym').textContent = item.s || '-';
+      document.getElementById('q-antonym').textContent = item.a || '-';
+
+      // 입력폼 초기화
+      const input = document.getElementById('answer-input');
+      input.value = '';
+      input.disabled = false;
+      input.classList.remove('border-[#26890c]', 'bg-emerald-50', 'text-emerald-900', 'border-[#e21b3c]', 'bg-rose-50', 'text-rose-900');
+      document.getElementById('btn-submit').disabled = false;
+      document.getElementById('btn-submit').classList.remove('opacity-50');
+      document.getElementById('btn-pass').classList.remove('hidden');
+      document.getElementById('feedback-box').classList.add('hidden');
+
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function normalizeAnswer(str) {
+      return str.replace(/\s+/g, '').trim();
+    }
+
+    function handleAnswerSubmit(e) {
+      e.preventDefault();
+      if (isAnswered) {
+        nextQuestion();
+        return;
+      }
+      const input = document.getElementById('answer-input');
+      const userVal = normalizeAnswer(input.value);
+      if (!userVal) {
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 350);
+        input.focus();
+        return;
+      }
+
+      const item = quizList[currentIndex];
+      const correctVal = normalizeAnswer(item.w);
+      const isCorrect = userVal === correctVal;
+
+      finalizeQuestion(isCorrect, input.value.trim());
+    }
+
+    function passQuestion() {
+      if (isAnswered) return;
+      finalizeQuestion(false, '(패스)');
+    }
+
+    function finalizeQuestion(isCorrect, userTyped) {
+      isAnswered = true;
+      const item = quizList[currentIndex];
+      const input = document.getElementById('answer-input');
+      input.disabled = true;
+      document.getElementById('btn-submit').disabled = true;
+      document.getElementById('btn-submit').classList.add('opacity-50');
+      document.getElementById('btn-pass').classList.add('hidden');
+
+      const pointsPerQ = Math.round(100 / quizList.length);
+      if (isCorrect) {
+        playTone('correct');
+        streak++;
+        score = Math.min(100, score + pointsPerQ);
+        if (currentIndex === quizList.length - 1 && userResults.filter(r => r.correct).length + 1 === quizList.length) {
+          score = 100;
+        }
+        document.getElementById('q-score').textContent = score;
+        input.classList.add('border-[#26890c]', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        playTone('wrong');
+        streak = 0;
+        input.classList.add('border-[#e21b3c]', 'bg-rose-50', 'text-rose-900', 'shake');
+        setTimeout(() => input.classList.remove('shake'), 350);
+      }
+      updateStreakUI();
+
+      userResults.push({
+        item,
+        userTyped,
+        correct: isCorrect
+      });
+
+      const fbBox = document.getElementById('feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbDesc = document.getElementById('feedback-desc');
+      const btnNext = document.getElementById('btn-next');
+
+      fbBox.classList.remove('hidden', 'bg-[#26890c]', 'bg-[#e21b3c]');
+
+      if (isCorrect) {
+        fbBox.classList.add('bg-[#26890c]');
+        fbIcon.textContent = streak >= 3 ? '🔥' : '🎉';
+        fbTitle.textContent = `정답입니다! 「${item.w}」`;
+        fbDesc.textContent = streak >= 2 ? `${streak}연속 정답 행진 중입니다!` : '뜻과 용례를 정확히 찾아냈어요!';
+      } else {
+        fbBox.classList.add('bg-[#e21b3c]');
+        fbIcon.textContent = '💥';
+        fbTitle.textContent = `오답! 정답은 「${item.w}」`;
+        fbDesc.textContent = `내가 입력한 답: ${userTyped}`;
+      }
+
+      btnNext.textContent = currentIndex === quizList.length - 1 ? '결과 시상대 보기 🏆' : '다음 문제 →';
+      btnNext.focus();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      playTone('correct');
+      showScreen('screen-result');
+      const correctCount = userResults.filter(r => r.correct).length;
+      const total = userResults.length;
+      const finalScore = Math.round((correctCount / total) * 100);
+
+      document.getElementById('result-badge').textContent = `${levelName(currentLevel)} · ${total}문항 중 ${correctCount}개 정답`;
+      document.getElementById('result-score').textContent = finalScore;
+
+      let trophy = '🏆';
+      let comment = '';
+      if (finalScore === 100) {
+        trophy = '👑';
+        comment = '퍼펙트 스코어! 사고도구어 마스터에 등극했습니다!';
+      } else if (finalScore >= 80) {
+        trophy = '🥇';
+        comment = '대단해요! 상위권 문해력 실력입니다. 틀린 어휘만 한 번 더 복습해 보세요.';
+      } else if (finalScore >= 50) {
+        trophy = '🥈';
+        comment = '절반 이상 돌파! 용례와 유의어 힌트를 연결하면 점수가 쑥쑥 올라갑니다.';
+      } else {
+        trophy = '🥉';
+        comment = '좋은 워밍업이었어요! 아래 오답 노트를 읽고 다시 도전해 보세요.';
+      }
+      document.getElementById('result-trophy').textContent = trophy;
+      document.getElementById('result-comment').textContent = comment;
+
+      const wrongCount = total - correctCount;
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+      if (wrongCount > 0) {
+        btnRetryWrong.classList.remove('hidden');
+        btnRetryWrong.textContent = `🔥 틀린 문제만 재도전 (${wrongCount}개)`;
+      } else {
+        btnRetryWrong.classList.add('hidden');
+      }
+
+      const listContainer = document.getElementById('result-list');
+      listContainer.innerHTML = '';
+      userResults.forEach((res, idx) => {
+        const row = document.createElement('div');
+        row.className = 'py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2';
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-lg text-white ${res.correct ? 'bg-[#26890c]' : 'bg-[#e21b3c]'}">
+                ${idx + 1}번 · ${res.correct ? '정답' : '오답'}
+              </span>
+              <span class="text-base sm:text-lg font-black text-slate-900">${res.item.w}</span>
+              <span class="text-xs font-bold text-slate-400">(${res.item.p} · ${res.item.l}단계)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${res.item.m}</p>
+          </div>
+          <div class="text-xs sm:text-right shrink-0 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 font-medium">내 입력: </span>
+            <span class="font-black ${res.correct ? 'text-[#26890c]' : 'text-[#e21b3c]'}">${res.userTyped}</span>
+          </div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
