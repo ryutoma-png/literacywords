@@ -284,6 +284,15 @@
           <span class="ms-2.5 text-xs sm:text-sm font-extrabold text-slate-700" id="opt-mask-label">끄기 (그대로 표시)</span>
         </label>
       </div>
+
+      <!-- 출제 이력 현황 -->
+      <div class="bg-white/95 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-sm font-black text-slate-900">남은 새 문제</span>
+          <p id="seen-status" class="text-xs text-slate-600 font-bold"></p>
+        </div>
+        <button type="button" onclick="resetSeen()" class="self-start sm:self-center shrink-0 text-xs sm:text-sm font-extrabold text-slate-700 bg-slate-200 hover:bg-slate-300 rounded-xl px-4 py-2">🔄 출제 이력 초기화</button>
+      </div>
     </section>
 
     <!-- 2. 퀴즈 진행 화면 -->
@@ -595,8 +604,61 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function renderSeenStatus() {
+      const el = document.getElementById('seen-status');
+      if (!el) return;
+      const parts = [];
+      [1, 2, 3, 4, 0].forEach(lv => {
+        const pool = lv === 0 ? VOCAB_DATA : VOCAB_DATA.filter(i => i.l === lv);
+        let seen = [];
+        try { seen = JSON.parse(localStorage.getItem('quizSeen_lv' + lv) || '[]'); } catch (e) {}
+        const ids = new Set(pool.map(p => p.id));
+        const used = seen.filter(id => ids.has(id)).length;
+        parts.push((lv === 0 ? '통합' : lv + '단계') + ' ' + (pool.length - used) + '/' + pool.length);
+      });
+      el.textContent = parts.join(' · ');
+    }
+
+    function resetSeen() {
+      if (!confirm('모든 단계의 출제 이력을 초기화할까요?')) return;
+      [0, 1, 2, 3, 4].forEach(lv => { try { localStorage.removeItem('quizSeen_lv' + lv); } catch (e) {} });
+      renderSeenStatus();
+    }
+
     function goHome() {
+      renderSeenStatus();
       showScreen('screen-start');
+    }
+    renderSeenStatus();
+
+    // 중복 출제 방지: 단계별로 출제된 단어 id를 기록하고, 전부 소진될 때까지 미출제 단어만 뽑는다.
+    function pickNoRepeat(pool, level, n) {
+      const key = 'quizSeen_lv' + level;
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { seen = []; }
+      const poolIds = new Set(pool.map(p => p.id));
+      seen = seen.filter(id => poolIds.has(id));
+      const seenSet = new Set(seen);
+      let fresh = pool.filter(p => !seenSet.has(p.id));
+      let picked;
+      if (fresh.length >= n) {
+        picked = shuffle(fresh).slice(0, n);
+      } else {
+        // 남은 미출제 단어를 먼저 쓰고, 한 바퀴 돌았으니 이력을 초기화한 뒤 나머지를 채운다
+        picked = shuffle(fresh);
+        const pickedIds = new Set(picked.map(p => p.id));
+        const rest = shuffle(pool.filter(p => !pickedIds.has(p.id))).slice(0, n - picked.length);
+        picked = picked.concat(rest);
+        seen = [];
+        picked = shuffle(picked);
+        // 이번 판에서 새 바퀴에 들어간 단어만 이력에 기록
+        rest.forEach(p => seen.push(p.id));
+        try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+        return picked;
+      }
+      picked.forEach(p => seen.push(p.id));
+      try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+      return picked;
     }
 
     function startQuiz(level, customPool = null) {
@@ -606,7 +668,7 @@
       if (!pool) {
         pool = level === 0 ? VOCAB_DATA : VOCAB_DATA.filter(item => item.l === level);
       }
-      quizList = shuffle(pool).slice(0, 10);
+      quizList = customPool ? shuffle(pool).slice(0, 10) : pickNoRepeat(pool, level, 10);
       currentIndex = 0;
       score = 0;
       streak = 0;
